@@ -93,19 +93,19 @@ in non-backward-compatible ways.</p>
 <h2 class="section-title" id="header-functions">Functions</h2>
 <dl>
 <dt id="fpdf.syntax.build_obj_dict"><code class="name flex">
-<span>def <span class="ident">build_obj_dict</span></span>(<span>key_values: Dict[str, object]) ‑> Dict[str, object]</span>
+<span>def <span class="ident">build_obj_dict</span></span>(<span>key_values: dict[str, object]) ‑> dict[str, object]</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L275-L308" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L304-L337" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def build_obj_dict(
-    key_values: Dict[str, object],
+    key_values: dict[str, object],
     _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
     _obj_id: Optional[int] = None,
-) -&gt; Dict[str, object]:
+) -&gt; dict[str, object]:
     &#34;&#34;&#34;
     Build the PDF Object associative map to serialize, based on a key-values dict.
     The property names are converted from snake_case to CamelCase,
@@ -147,7 +147,7 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L311-L312" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L340-L341" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def camel_case(snake_case: str) -&gt; str:
     return &#34;&#34;.join(x for x in snake_case.title() if x != &#34;_&#34;)</code></pre>
@@ -161,10 +161,10 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L91-L92" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L92-L93" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def clear_empty_fields(d: Mapping[str, object]) -&gt; Mapping[str, object]:
-    return {k: v for k, v in d.items() if v}</code></pre>
+    return {k: v for k, v in d.items() if v or v is False or v == 0}</code></pre>
 </details>
 <div class="desc"></div>
 </dd>
@@ -175,7 +175,7 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L95-L121" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L103-L149" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def create_dictionary_string(
     dict_: Mapping[str, object],
@@ -200,7 +200,27 @@ and prefixed with a slash character "/".</p></div>
     return &#34;&#34;.join(
         [
             open_dict,
-            field_join.join(key_value_join.join((k, str(v))) for k, v in dict_.items()),
+            field_join.join(
+                key_value_join.join(
+                    (
+                        k,
+                        (
+                            &#34;null&#34;
+                            if v is None
+                            else (
+                                str(v).lower()
+                                if isinstance(v, bool)
+                                else (
+                                    _format_pdf_number(v)
+                                    if isinstance(v, float)
+                                    else str(v)
+                                )
+                            )
+                        ),
+                    )
+                )
+                for k, v in dict_.items()
+            ),
             close_dict,
         ]
     )</code></pre>
@@ -220,7 +240,7 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L124-L126" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L152-L154" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def create_list_string(list_: list[str]) -&gt; str:
     &#34;&#34;&#34;format list of strings as PDF array&#34;&#34;&#34;
@@ -235,7 +255,7 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L134-L144" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L162-L172" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def create_stream(
     stream: bytearray | bytes | str,
@@ -258,7 +278,7 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L129-L131" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L157-L159" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def iobj_ref(n: int) -&gt; str:
     &#34;&#34;&#34;format an indirect PDF Object reference from its id number&#34;&#34;&#34;
@@ -273,7 +293,7 @@ and prefixed with a slash character "/".</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L505-L562" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L564-L621" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_pdf_primitive(primitive: PDFPrimitive) -&gt; Raw:
     &#34;&#34;&#34;
@@ -369,7 +389,7 @@ representation.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L147-L152" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L175-L180" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def wrap_in_local_context(draw_commands: list[str]) -&gt; list[str]:
     &#34;&#34;&#34;
@@ -393,7 +413,7 @@ draw style only apply to these commands.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L423-L429" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L462-L468" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Destination(ABC):
     def serialize(
@@ -422,7 +442,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L424-L429" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L463-L468" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -443,7 +463,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L432-L487" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L471-L546" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class DestinationXYZ(Destination):
     def __init__(
@@ -458,6 +478,22 @@ inheritance.</p></div>
         self.left = left
         self.zoom = zoom
         self.page_ref: Optional[str] = None
+
+    @property
+    def zoom(self) -&gt; str | float:
+        return self._zoom
+
+    @zoom.setter
+    def zoom(self, value: str | float) -&gt; None:
+        # Store only built-in values so serialization cannot use a custom __str__.
+        if isinstance(value, str) and str.__eq__(value, &#34;null&#34;):
+            self._zoom: str | float = &#34;null&#34;
+        elif isinstance(value, int) and not isinstance(value, bool):
+            self._zoom = int.__int__(value)
+        elif isinstance(value, float) and math.isfinite(value):
+            self._zoom = float.__float__(value)
+        else:
+            raise ValueError(&#39;zoom must be a finite number or &#34;null&#34;&#39;)
 
     def __eq__(self, dest: object) -&gt; bool:
         if not isinstance(dest, DestinationXYZ):
@@ -483,7 +519,11 @@ inheritance.</p></div>
         left = round(self.left, 2) if isinstance(self.left, float) else self.left
         top = round(self.top, 2) if isinstance(self.top, float) else self.top
         assert self.page_ref
-        return f&#34;[{self.page_ref} /XYZ {left} {top} {self.zoom}]&#34;
+        return (
+            f&#34;[{self.page_ref} /XYZ {_format_pdf_number(left)} &#34;
+            f&#34;{_format_pdf_number(top)} &#34;
+            f&#34;{_format_pdf_number(self.zoom)}]&#34;
+        )
 
     def replace(
         self,
@@ -509,6 +549,22 @@ inheritance.</p></div>
 <li><a title="fpdf.syntax.Destination" href="#fpdf.syntax.Destination">Destination</a></li>
 <li>abc.ABC</li>
 </ul>
+<h3>Instance variables</h3>
+<dl>
+<dt id="fpdf.syntax.DestinationXYZ.zoom"><code class="name">prop <span class="ident">zoom</span> : str | float</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L485-L487" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">@property
+def zoom(self) -&gt; str | float:
+    return self._zoom</code></pre>
+</details>
+<div class="desc"></div>
+</dd>
+</dl>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.syntax.DestinationXYZ.replace"><code class="name flex">
@@ -518,7 +574,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L472-L487" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L531-L546" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def replace(
     self,
@@ -546,7 +602,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L462-L470" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L517-L529" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -556,7 +612,11 @@ inheritance.</p></div>
     left = round(self.left, 2) if isinstance(self.left, float) else self.left
     top = round(self.top, 2) if isinstance(self.top, float) else self.top
     assert self.page_ref
-    return f&#34;[{self.page_ref} /XYZ {left} {top} {self.zoom}]&#34;</code></pre>
+    return (
+        f&#34;[{self.page_ref} /XYZ {_format_pdf_number(left)} &#34;
+        f&#34;{_format_pdf_number(top)} &#34;
+        f&#34;{_format_pdf_number(self.zoom)}]&#34;
+    )</code></pre>
 </details>
 <div class="desc"></div>
 </dd>
@@ -570,7 +630,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L159-L174" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L187-L202" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Name(str):
     &#34;&#34;&#34;str subclass signifying a PDF name, which are emitted differently than normal strings.&#34;&#34;&#34;
@@ -610,7 +670,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L166-L174" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L194-L202" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -634,7 +694,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L391-L419" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L419-L458" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFArray(list[Any]):
     def serialize(
@@ -642,10 +702,19 @@ inheritance.</p></div>
         _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
         _obj_id: Optional[int] = None,
     ) -&gt; str:
-        if all(isinstance(elem, str) for elem in self):
+        if all(
+            isinstance(elem, str) and not hasattr(elem, &#34;serialize&#34;) for elem in self
+        ):
             serialized_elems = &#34; &#34;.join(self)
-        elif all(isinstance(elem, (int, float)) for elem in self):
-            serialized_elems = &#34; &#34;.join(str(elem) for elem in self)
+        elif all(isinstance(elem, bool) for elem in self):
+            serialized_elems = &#34; &#34;.join(str(elem).lower() for elem in self)
+        elif all(elem is None for elem in self):
+            serialized_elems = &#34; &#34;.join(&#34;null&#34; for _ in self)
+        elif all(
+            isinstance(elem, (int, float)) and not isinstance(elem, bool)
+            for elem in self
+        ):
+            serialized_elems = &#34; &#34;.join(_format_pdf_number(elem) for elem in self)
         else:
             serialized_chunks: list[str] = []
             for elem in self:
@@ -660,7 +729,9 @@ inheritance.</p></div>
                 elif isinstance(elem, bool):
                     serialized_chunks.append(str(elem).lower())
                 elif isinstance(elem, (int, float)):
-                    serialized_chunks.append(str(elem))
+                    serialized_chunks.append(_format_pdf_number(elem))
+                elif elem is None:
+                    serialized_chunks.append(&#34;null&#34;)
                 else:
                     serialized_chunks.append(str(elem))
             serialized_elems = &#34;\n&#34;.join(serialized_chunks)
@@ -682,17 +753,26 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L392-L419" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L420-L458" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
     _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
     _obj_id: Optional[int] = None,
 ) -&gt; str:
-    if all(isinstance(elem, str) for elem in self):
+    if all(
+        isinstance(elem, str) and not hasattr(elem, &#34;serialize&#34;) for elem in self
+    ):
         serialized_elems = &#34; &#34;.join(self)
-    elif all(isinstance(elem, (int, float)) for elem in self):
-        serialized_elems = &#34; &#34;.join(str(elem) for elem in self)
+    elif all(isinstance(elem, bool) for elem in self):
+        serialized_elems = &#34; &#34;.join(str(elem).lower() for elem in self)
+    elif all(elem is None for elem in self):
+        serialized_elems = &#34; &#34;.join(&#34;null&#34; for _ in self)
+    elif all(
+        isinstance(elem, (int, float)) and not isinstance(elem, bool)
+        for elem in self
+    ):
+        serialized_elems = &#34; &#34;.join(_format_pdf_number(elem) for elem in self)
     else:
         serialized_chunks: list[str] = []
         for elem in self:
@@ -707,7 +787,9 @@ The argument must be an iterable if specified.</p></div>
             elif isinstance(elem, bool):
                 serialized_chunks.append(str(elem).lower())
             elif isinstance(elem, (int, float)):
-                serialized_chunks.append(str(elem))
+                serialized_chunks.append(_format_pdf_number(elem))
+            elif elem is None:
+                serialized_chunks.append(&#34;null&#34;)
             else:
                 serialized_chunks.append(str(elem))
         serialized_elems = &#34;\n&#34;.join(serialized_chunks)
@@ -725,7 +807,7 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L242-L272" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L271-L301" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFContentStream(PDFObject):
     # Passed to zlib.compress() - In range 0-9 - Default is currently equivalent to 6:
@@ -748,7 +830,7 @@ The argument must be an iterable if specified.</p></div>
     # method override
     def serialize(
         self,
-        obj_dict: Optional[Dict[str, object]] = None,
+        obj_dict: Optional[dict[str, object]] = None,
         _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
     ) -&gt; str:
         if _security_handler:
@@ -787,15 +869,15 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L257-L258" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L286-L287" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def content_stream(self) -&gt; bytes:
     return self._contents</code></pre>
 </details>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.syntax.PDFContentStream.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -805,11 +887,11 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L261-L272" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L290-L301" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
-    obj_dict: Optional[Dict[str, object]] = None,
+    obj_dict: Optional[dict[str, object]] = None,
     _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
 ) -&gt; str:
     if _security_handler:
@@ -832,7 +914,7 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L354-L388" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L383-L416" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFDate:
     def __init__(
@@ -856,15 +938,14 @@ The argument must be an iterable if specified.</p></div>
         _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
         _obj_id: Optional[int] = None,
     ) -&gt; str:
+        out_str = f&#34;D:{self.date.year:04d}{self.date:%m%d%H%M%S}&#34;
         if self.with_tz:
             assert self.date.tzinfo
             if self.date.tzinfo == timezone.utc:
-                out_str = f&#34;D:{self.date:%Y%m%d%H%M%SZ}&#34;
+                out_str += &#34;Z&#34;
             else:
-                out_str = f&#34;D:{self.date:%Y%m%d%H%M%S%z}&#34;
+                out_str += f&#34;{self.date:%z}&#34;
                 out_str = out_str[:-2] + &#34;&#39;&#34; + out_str[-2:] + &#34;&#39;&#34;
-        else:
-            out_str = f&#34;D:{self.date:%Y%m%d%H%M%S}&#34;
         if _security_handler and self.encrypt:
             assert _obj_id
             return _security_handler.encrypt_string(out_str, _obj_id)
@@ -889,22 +970,21 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L371-L388" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L400-L416" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
     _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
     _obj_id: Optional[int] = None,
 ) -&gt; str:
+    out_str = f&#34;D:{self.date.year:04d}{self.date:%m%d%H%M%S}&#34;
     if self.with_tz:
         assert self.date.tzinfo
         if self.date.tzinfo == timezone.utc:
-            out_str = f&#34;D:{self.date:%Y%m%d%H%M%SZ}&#34;
+            out_str += &#34;Z&#34;
         else:
-            out_str = f&#34;D:{self.date:%Y%m%d%H%M%S%z}&#34;
+            out_str += f&#34;{self.date:%z}&#34;
             out_str = out_str[:-2] + &#34;&#39;&#34; + out_str[-2:] + &#34;&#39;&#34;
-    else:
-        out_str = f&#34;D:{self.date:%Y%m%d%H%M%S}&#34;
     if _security_handler and self.encrypt:
         assert _obj_id
         return _security_handler.encrypt_string(out_str, _obj_id)
@@ -921,7 +1001,7 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L177-L239" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L205-L268" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFObject:
     # Main features of this class:
@@ -950,7 +1030,7 @@ The argument must be an iterable if specified.</p></div>
 
     def serialize(
         self,
-        obj_dict: Optional[Dict[str, object]] = None,
+        obj_dict: Optional[dict[str, object]] = None,
         _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
     ) -&gt; str:
         &#34;Serialize the PDF object as an obj&lt;&lt;/&gt;&gt;endobj text block&#34;
@@ -961,20 +1041,21 @@ The argument must be an iterable if specified.</p></div>
             obj_dict = self._build_obj_dict(_security_handler)
         output.append(create_dictionary_string(obj_dict, open_dict=&#34;&#34;, close_dict=&#34;&#34;))
         output.append(&#34;&gt;&gt;&#34;)
-        content_stream = self.content_stream()
-        if content_stream:
+        # Subclasses return bytes for stream objects.
+        content_stream = self.content_stream()  # pylint: disable=assignment-from-none
+        if content_stream is not None:
             output.append(create_stream(content_stream))
         output.append(&#34;endobj&#34;)
         return &#34;\n&#34;.join(output)
 
     # pylint: disable=no-self-use
-    def content_stream(self) -&gt; bytes:
-        &#34;Subclasses can override this method to indicate the presence of a content stream&#34;
-        return b&#34;&#34;
+    def content_stream(self) -&gt; Optional[bytes]:
+        &#34;Return None for no stream; subclasses may return bytes, including an empty stream.&#34;
+        return None
 
     def _build_obj_dict(
         self, security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None
-    ) -&gt; Dict[str, object]:
+    ) -&gt; dict[str, object]:
         &#34;&#34;&#34;
         Build the PDF Object associative map to serialize,
         based on this class instance properties.
@@ -1025,7 +1106,7 @@ The argument must be an iterable if specified.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L186-L192" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L214-L220" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def id(self) -&gt; int:
@@ -1042,7 +1123,7 @@ def id(self) -&gt; int:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L198-L200" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L226-L228" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def ref(self) -&gt; str:
@@ -1054,32 +1135,32 @@ def ref(self) -&gt; str:
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.syntax.PDFObject.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L222-L224" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L251-L253" class="git-link" target="_blank">Browse git</a>
 </summary>
-<pre><code class="python">def content_stream(self) -&gt; bytes:
-    &#34;Subclasses can override this method to indicate the presence of a content stream&#34;
-    return b&#34;&#34;</code></pre>
+<pre><code class="python">def content_stream(self) -&gt; Optional[bytes]:
+    &#34;Return None for no stream; subclasses may return bytes, including an empty stream.&#34;
+    return None</code></pre>
 </details>
-<div class="desc"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.syntax.PDFObject.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L202-L219" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L230-L248" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
-    obj_dict: Optional[Dict[str, object]] = None,
+    obj_dict: Optional[dict[str, object]] = None,
     _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None,
 ) -&gt; str:
     &#34;Serialize the PDF object as an obj&lt;&lt;/&gt;&gt;endobj text block&#34;
@@ -1090,8 +1171,9 @@ def ref(self) -&gt; str:
         obj_dict = self._build_obj_dict(_security_handler)
     output.append(create_dictionary_string(obj_dict, open_dict=&#34;&#34;, close_dict=&#34;&#34;))
     output.append(&#34;&gt;&gt;&#34;)
-    content_stream = self.content_stream()
-    if content_stream:
+    # Subclasses return bytes for stream objects.
+    content_stream = self.content_stream()  # pylint: disable=assignment-from-none
+    if content_stream is not None:
         output.append(create_stream(content_stream))
     output.append(&#34;endobj&#34;)
     return &#34;\n&#34;.join(output)</code></pre>
@@ -1108,7 +1190,7 @@ def ref(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L315-L351" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L344-L380" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFString(str):
     USE_HEX_ENCODING = True
@@ -1182,7 +1264,7 @@ but then there can be a risk of badly encoding some unicode strings - cf. issue 
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L333-L351" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L362-L380" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -1216,7 +1298,7 @@ but then there can be a risk of badly encoding some unicode strings - cf. issue 
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L490-L492" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L549-L551" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@runtime_checkable
 class PrimitiveSerializable(Protocol):
@@ -1262,7 +1344,7 @@ Protocol classes can be generic, they are defined as::</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L492-L492" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L551-L551" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(self) -&gt; str: ...</code></pre>
 </details>
@@ -1278,7 +1360,7 @@ Protocol classes can be generic, they are defined as::</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/syntax.py#L155-L156" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/syntax.py#L183-L184" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Raw(str):
     &#34;&#34;&#34;str subclass signifying raw data to be directly emitted to PDF without transformation.&#34;&#34;&#34;</code></pre>
@@ -1328,6 +1410,7 @@ Protocol classes can be generic, they are defined as::</p>
 <ul class="">
 <li><code><a title="fpdf.syntax.DestinationXYZ.replace" href="#fpdf.syntax.DestinationXYZ.replace">replace</a></code></li>
 <li><code><a title="fpdf.syntax.DestinationXYZ.serialize" href="#fpdf.syntax.DestinationXYZ.serialize">serialize</a></code></li>
+<li><code><a title="fpdf.syntax.DestinationXYZ.zoom" href="#fpdf.syntax.DestinationXYZ.zoom">zoom</a></code></li>
 </ul>
 </li>
 <li>

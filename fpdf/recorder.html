@@ -58,7 +58,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/recorder.py#L83-L90" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/recorder.py#L99-L106" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class CallRecorder:
     def __init__(self, func: Callable[..., Any], calls: list[CallRecord]) -&gt; None:
@@ -79,7 +79,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/recorder.py#L24-L80" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/recorder.py#L26-L96" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class FPDFRecorder:
     &#34;&#34;&#34;
@@ -116,6 +116,18 @@ in non-backward-compatible ways.</p>
             return CallRecorder(attr, self._calls)
         return attr
 
+    @contextlib.contextmanager
+    def table(self, *args: Any, **kwargs: Any) -&gt; Generator[&#34;Table&#34;, None, None]:
+        &#34;&#34;&#34;Record a completed table so it can be rendered again after a rewind.
+
+        Calls that build rows and cells are made on the yielded ``Table`` rather
+        than on this recorder. Recording only ``FPDF.table()`` would therefore
+        lose the table contents during replay.
+        &#34;&#34;&#34;
+        with self.pdf.table(*args, **kwargs) as table:
+            yield table
+        self._calls.append((table.render, (), {}))
+
     def rewind(self) -&gt; None:
         pdf_dict = vars(self.pdf)
         pdf_dict.clear()
@@ -127,7 +139,9 @@ in non-backward-compatible ways.</p>
             func, args, kwargs = call
             try:
                 result = func(*args, **kwargs)
-                if isinstance(result, types.GeneratorType):
+                if isinstance(
+                    result, (contextlib.AbstractContextManager, types.GeneratorType)
+                ) or (hasattr(result, &#34;__enter__&#34;) and hasattr(result, &#34;__exit__&#34;)):
                     warnings.warn(
                         &#34;Detected usage of a context manager inside an unbreakable() section, which is not supported&#34;,
                         stacklevel=get_stack_level(),
@@ -168,14 +182,16 @@ when generating large PDFs, doubling memory usage may be troublesome.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/recorder.py#L65-L80" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/recorder.py#L79-L96" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def replay(self) -&gt; None:
     for call in self._calls:
         func, args, kwargs = call
         try:
             result = func(*args, **kwargs)
-            if isinstance(result, types.GeneratorType):
+            if isinstance(
+                result, (contextlib.AbstractContextManager, types.GeneratorType)
+            ) or (hasattr(result, &#34;__enter__&#34;) and hasattr(result, &#34;__exit__&#34;)):
                 warnings.warn(
                     &#34;Detected usage of a context manager inside an unbreakable() section, which is not supported&#34;,
                     stacklevel=get_stack_level(),
@@ -196,7 +212,7 @@ when generating large PDFs, doubling memory usage may be troublesome.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/recorder.py#L59-L63" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/recorder.py#L73-L77" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def rewind(self) -&gt; None:
     pdf_dict = vars(self.pdf)
@@ -205,6 +221,32 @@ when generating large PDFs, doubling memory usage may be troublesome.</p></div>
     self._initial = deepcopy(pdf_dict)</code></pre>
 </details>
 <div class="desc"></div>
+</dd>
+<dt id="fpdf.recorder.FPDFRecorder.table"><code class="name flex">
+<span>def <span class="ident">table</span></span>(<span>self, *args: Any, **kwargs: Any) ‑> Generator[Table, None, None]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/recorder.py#L61-L71" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">@contextlib.contextmanager
+def table(self, *args: Any, **kwargs: Any) -&gt; Generator[&#34;Table&#34;, None, None]:
+    &#34;&#34;&#34;Record a completed table so it can be rendered again after a rewind.
+
+    Calls that build rows and cells are made on the yielded ``Table`` rather
+    than on this recorder. Recording only ``FPDF.table()`` would therefore
+    lose the table contents during replay.
+    &#34;&#34;&#34;
+    with self.pdf.table(*args, **kwargs) as table:
+        yield table
+    self._calls.append((table.render, (), {}))</code></pre>
+</details>
+<div class="desc"><p>Record a completed table so it can be rendered again after a rewind.</p>
+<p>Calls that build rows and cells are made on the yielded <code>Table</code> rather
+than on this recorder. Recording only <code>FPDF.table()</code> would therefore
+lose the table contents during replay.</p></div>
 </dd>
 </dl>
 </dd>
@@ -232,6 +274,7 @@ when generating large PDFs, doubling memory usage may be troublesome.</p></div>
 <li><code><a title="fpdf.recorder.FPDFRecorder.page_break_triggered" href="#fpdf.recorder.FPDFRecorder.page_break_triggered">page_break_triggered</a></code></li>
 <li><code><a title="fpdf.recorder.FPDFRecorder.replay" href="#fpdf.recorder.FPDFRecorder.replay">replay</a></code></li>
 <li><code><a title="fpdf.recorder.FPDFRecorder.rewind" href="#fpdf.recorder.FPDFRecorder.rewind">rewind</a></code></li>
+<li><code><a title="fpdf.recorder.FPDFRecorder.table" href="#fpdf.recorder.FPDFRecorder.table">table</a></code></li>
 </ul>
 </li>
 </ul>

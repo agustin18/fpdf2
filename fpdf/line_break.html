@@ -61,7 +61,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L604-L779" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L636-L811" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class CurrentLine:
     def __init__(
@@ -76,7 +76,7 @@ in non-backward-compatible ways.</p>
         self.max_width = max_width
         self.print_sh = print_sh
         self.indent = indent
-        self.fragments: List[Fragment] = []
+        self.fragments: list[Fragment] = []
         self.height: float = 0
         self.number_of_spaces: int = 0
 
@@ -212,7 +212,7 @@ in non-backward-compatible ways.</p>
     def automatic_break_possible(self) -&gt; bool:
         return self.hyphen_break_hint is not None or self.space_break_hint is not None
 
-    def automatic_break(self, align: Align) -&gt; Tuple[int, int, TextLine]:
+    def automatic_break(self, align: Align) -&gt; tuple[int, int, TextLine]:
         assert self.automatic_break_possible()
         if self.hyphen_break_hint is not None and (
             self.space_break_hint is None
@@ -251,7 +251,7 @@ normally, instead of triggering a line break. Default: False</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L635-L640" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L667-L672" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def width(self) -&gt; float:
@@ -272,7 +272,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L642-L708" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L674-L740" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def add_character(
     self,
@@ -345,15 +345,15 @@ def width(self) -&gt; float:
 <div class="desc"></div>
 </dd>
 <dt id="fpdf.line_break.CurrentLine.automatic_break"><code class="name flex">
-<span>def <span class="ident">automatic_break</span></span>(<span>self,<br>align: <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a>) ‑> Tuple[int, int, <a title="fpdf.line_break.TextLine" href="#fpdf.line_break.TextLine">TextLine</a>]</span>
+<span>def <span class="ident">automatic_break</span></span>(<span>self,<br>align: <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a>) ‑> tuple[int, int, <a title="fpdf.line_break.TextLine" href="#fpdf.line_break.TextLine">TextLine</a>]</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L753-L779" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L785-L811" class="git-link" target="_blank">Browse git</a>
 </summary>
-<pre><code class="python">def automatic_break(self, align: Align) -&gt; Tuple[int, int, TextLine]:
+<pre><code class="python">def automatic_break(self, align: Align) -&gt; tuple[int, int, TextLine]:
     assert self.automatic_break_possible()
     if self.hyphen_break_hint is not None and (
         self.space_break_hint is None
@@ -390,7 +390,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L750-L751" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L782-L783" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def automatic_break_possible(self) -&gt; bool:
     return self.hyphen_break_hint is not None or self.space_break_hint is not None</code></pre>
@@ -404,7 +404,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L735-L748" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L767-L780" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def manual_break(
     self, align: Align, trailing_nl: bool = False, trailing_form_feed: bool = False
@@ -430,7 +430,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L710-L722" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L742-L754" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def trim_trailing_spaces(self) -&gt; None:
     if not self.fragments:
@@ -458,7 +458,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L64-L432" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L60-L430" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Fragment:
     &#34;&#34;&#34;
@@ -467,7 +467,7 @@ def width(self) -&gt; float:
 
     def __init__(
         self,
-        characters: Union[list[str], str],
+        characters: list[str] | str,
         graphics_state: StateStackType,
         k: float,
         link: Optional[int | str] = None,
@@ -479,6 +479,8 @@ def width(self) -&gt; float:
         self.graphics_state = graphics_state
         self.k = k
         self.link = link
+        # named destinations to set where the first character of this fragment is rendered
+        self.anchors: Sequence[str] = ()
 
     def __repr__(self) -&gt; str:
         return (
@@ -488,7 +490,7 @@ def width(self) -&gt; float:
         )
 
     def clone(
-        self, characters: Union[list[str], str] = &#34;&#34;, link: Optional[int | str] = None
+        self, characters: list[str] | str = &#34;&#34;, link: Optional[int | str] = None
     ) -&gt; &#34;Fragment&#34;:
         return self.__class__(
             characters=characters,
@@ -601,7 +603,7 @@ def width(self) -&gt; float:
         return self.get_width()
 
     @property
-    def text_shaping_parameters(self) -&gt; Optional[Dict[str, Any]]:
+    def text_shaping_parameters(self) -&gt; Optional[dict[str, Any]]:
         return self.graphics_state.text_shaping
 
     @property
@@ -842,7 +844,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L145-L147" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L143-L145" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def char_spacing(self) -&gt; float:
@@ -855,7 +857,7 @@ def char_spacing(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L177-L179" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L175-L177" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def char_vpos(self) -&gt; CharVPos:
@@ -868,7 +870,7 @@ def char_vpos(self) -&gt; CharVPos:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L161-L163" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L159-L161" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def draw_color(self) -&gt; Optional[DeviceRGB | DeviceGray | DeviceCMYK]:
@@ -881,7 +883,7 @@ def draw_color(self) -&gt; Optional[DeviceRGB | DeviceGray | DeviceCMYK]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L165-L167" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L163-L165" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def fill_color(self) -&gt; Optional[DeviceRGB | DeviceGray | DeviceCMYK]:
@@ -894,7 +896,7 @@ def fill_color(self) -&gt; Optional[DeviceRGB | DeviceGray | DeviceCMYK]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L101-L105" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L99-L103" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def font(self) -&gt; CoreFont | TTFFont:
@@ -909,7 +911,7 @@ def font(self) -&gt; CoreFont | TTFFont:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L119-L121" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L117-L119" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def font_family(self) -&gt; str:
@@ -922,7 +924,7 @@ def font_family(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L137-L139" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L135-L137" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def font_size(self) -&gt; float:
@@ -935,7 +937,7 @@ def font_size(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L123-L135" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L121-L133" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def font_size_pt(self) -&gt; float:
@@ -958,7 +960,7 @@ def font_size_pt(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L141-L143" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L139-L141" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def font_stretching(self) -&gt; float:
@@ -971,7 +973,7 @@ def font_stretching(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L115-L117" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L113-L115" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def font_style(self) -&gt; str:
@@ -984,7 +986,7 @@ def font_style(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L221-L232" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L219-L230" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def fragment_direction(self) -&gt; TextDirection:
@@ -1006,7 +1008,7 @@ def fragment_direction(self) -&gt; TextDirection:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L111-L113" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L109-L111" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def is_ttf_font(self) -&gt; bool:
@@ -1019,7 +1021,7 @@ def is_ttf_font(self) -&gt; bool:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L181-L194" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L179-L192" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def lift(self) -&gt; float:
@@ -1043,7 +1045,7 @@ def lift(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L173-L175" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L171-L173" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def line_width(self) -&gt; float:
@@ -1056,7 +1058,7 @@ def line_width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L208-L219" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L206-L217" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def paragraph_direction(self) -&gt; TextDirection:
@@ -1078,7 +1080,7 @@ def paragraph_direction(self) -&gt; TextDirection:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L157-L159" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L155-L157" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def strikethrough(self) -&gt; bool:
@@ -1091,7 +1093,7 @@ def strikethrough(self) -&gt; bool:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L196-L198" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L194-L196" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def string(self) -&gt; str:
@@ -1104,7 +1106,7 @@ def string(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L169-L171" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L167-L169" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def text_color(self) -&gt; Optional[DeviceRGB | DeviceGray | DeviceCMYK]:
@@ -1117,7 +1119,7 @@ def text_color(self) -&gt; Optional[DeviceRGB | DeviceGray | DeviceCMYK]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L149-L151" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L147-L149" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def text_mode(self) -&gt; TextMode:
@@ -1125,15 +1127,15 @@ def text_mode(self) -&gt; TextMode:
 </details>
 <div class="desc"></div>
 </dd>
-<dt id="fpdf.line_break.Fragment.text_shaping_parameters"><code class="name">prop <span class="ident">text_shaping_parameters</span> : Dict[str, Any] | None</code></dt>
+<dt id="fpdf.line_break.Fragment.text_shaping_parameters"><code class="name">prop <span class="ident">text_shaping_parameters</span> : dict[str, typing.Any] | None</code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L204-L206" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L202-L204" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
-def text_shaping_parameters(self) -&gt; Optional[Dict[str, Any]]:
+def text_shaping_parameters(self) -&gt; Optional[dict[str, Any]]:
     return self.graphics_state.text_shaping</code></pre>
 </details>
 <div class="desc"></div>
@@ -1143,7 +1145,7 @@ def text_shaping_parameters(self) -&gt; Optional[Dict[str, Any]]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L153-L155" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L151-L153" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def underline(self) -&gt; bool:
@@ -1156,7 +1158,7 @@ def underline(self) -&gt; bool:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L200-L202" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L198-L200" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def width(self) -&gt; float:
@@ -1174,10 +1176,10 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L91-L99" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L89-L97" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def clone(
-    self, characters: Union[list[str], str] = &#34;&#34;, link: Optional[int | str] = None
+    self, characters: list[str] | str = &#34;&#34;, link: Optional[int | str] = None
 ) -&gt; &#34;Fragment&#34;:
     return self.__class__(
         characters=characters,
@@ -1195,7 +1197,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L296-L305" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L294-L303" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_character_width(
     self, character: str, print_sh: bool = False, initial_cs: bool = True
@@ -1217,7 +1219,7 @@ def width(self) -&gt; float:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L249-L286" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L247-L284" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_width(
     self,
@@ -1279,7 +1281,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L288-L294" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L286-L292" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def has_same_style(self, other: &#34;Fragment&#34;) -&gt; bool:
     &#34;&#34;&#34;Returns if 2 fragments are equivalent other than the characters/string&#34;&#34;&#34;
@@ -1298,7 +1300,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L307-L322" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L305-L320" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_pdf_text(
     self,
@@ -1326,7 +1328,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L426-L432" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L424-L430" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_pdf_text_core(self, frag_ws: float, current_ws: float) -&gt; str:
     ret = &#34;&#34;
@@ -1345,7 +1347,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L324-L362" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L322-L360" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_pdf_text_ttf(self, frag_ws: float, word_spacing: float) -&gt; str:
     assert isinstance(self.font, TTFFont)
@@ -1396,7 +1398,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L364-L424" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L362-L422" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_with_text_shaping(
     self, pos_x: float, pos_y: float, h: float, word_spacing: float
@@ -1469,7 +1471,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L234-L235" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L232-L233" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def trim(self, index: int) -&gt; None:
     self.characters = self.characters[:index]</code></pre>
@@ -1486,7 +1488,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1512,7 +1514,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1533,7 +1535,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1554,7 +1556,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1575,7 +1577,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1596,7 +1598,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1617,7 +1619,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1638,7 +1640,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1659,7 +1661,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1680,7 +1682,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1701,7 +1703,7 @@ precedence over the start/end arguments.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L591-L601" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L623-L633" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class HyphenHint(NamedTuple):
     original_fragment_index: int
@@ -1721,19 +1723,19 @@ precedence over the start/end arguments.</dd>
 </dd>
 <dt id="fpdf.line_break.MultiLineBreak"><code class="flex name class">
 <span>class <span class="ident">MultiLineBreak</span></span>
-<span>(</span><span>fragments: Sequence[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>],<br>max_width: float | Callable[[float], float],<br>margins: Sequence[float],<br>align: <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a> = Align.L,<br>print_sh: bool = False,<br>wrapmode: <a title="fpdf.enums.WrapMode" href="enums.html#fpdf.enums.WrapMode">WrapMode</a> = WrapMode.WORD,<br>line_height: float = 1.0,<br>skip_leading_spaces: bool = False,<br>first_line_indent: float = 0)</span>
+<span>(</span><span>fragments: Sequence[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>],<br>max_width: float | Callable[[float], float],<br>margins: Sequence[float],<br>align: <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a> = Align.L,<br>print_sh: bool = False,<br>wrapmode: <a title="fpdf.enums.WrapMode" href="enums.html#fpdf.enums.WrapMode">WrapMode</a> = WrapMode.WORD,<br>line_height: float = 1.0,<br>skip_leading_spaces: bool = False,<br>first_line_indent: float = 0,<br>indent: float = 0)</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L782-L975" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L814-L1025" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class MultiLineBreak:
     def __init__(
         self,
         fragments: Sequence[Fragment],
-        max_width: Union[float, Callable[[float], float]],
+        max_width: float | Callable[[float], float],
         margins: Sequence[float],
         align: Align = Align.L,
         print_sh: bool = False,
@@ -1741,6 +1743,7 @@ precedence over the start/end arguments.</dd>
         line_height: float = 1.0,
         skip_leading_spaces: bool = False,
         first_line_indent: float = 0,
+        indent: float = 0,
     ):
         &#34;&#34;&#34;Accept text as Fragments, to be split into individual lines depending
         on line width and text height.
@@ -1763,6 +1766,7 @@ precedence over the start/end arguments.</dd>
             skip_leading_spaces (bool, optional): On each line, any space characters
                 at the beginning will be skipped. Default value: False.
             first_line_indent (float, optional): left spacing before first line of text in paragraph.
+            indent (float, optional): reduces the available width on every line.
         &#34;&#34;&#34;
         self.get_width: Callable[[float], float]
         self.fragments = fragments
@@ -1782,12 +1786,28 @@ precedence over the start/end arguments.</dd>
         # indices are needed: with heavily fragmented text (e.g. a fallback
         # font alternating with the main font), consecutive lines can break at
         # the same character index within *different* fragments (issue #1250).
-        self.idx_last_forced_break: Optional[Tuple[int, int]] = None
+        self.idx_last_forced_break: Optional[tuple[int, int]] = None
         self.first_line_indent = first_line_indent
+        self.indent = indent
         self._is_first_line = True
 
-    # pylint: disable=too-many-return-statements
     def get_line(self) -&gt; Optional[TextLine]:
+        start = (self.fragment_index, self.character_index)
+        line = self._get_line()
+        if line is None:
+            return None
+        # the anchors of the fragments whose first character is on this line
+        end = (self.fragment_index, self.character_index)
+        anchors = [
+            anchor
+            for index in range(start[0], min(end[0] + 1, len(self.fragments)))
+            if start &lt;= (index, 0) &lt; end
+            for anchor in self.fragments[index].anchors
+        ]
+        return line._replace(anchors=tuple(anchors)) if anchors else line
+
+    # pylint: disable=too-many-return-statements
+    def _get_line(self) -&gt; Optional[TextLine]:
         first_char = True  # &#34;Tw&#34; ignores the first character in a text object.
         idx_last_forced_break = self.idx_last_forced_break
         self.idx_last_forced_break = None
@@ -1797,7 +1817,7 @@ precedence over the start/end arguments.</dd>
 
         current_font_height: float = 0
 
-        max_width = self.get_width(current_font_height)
+        max_width = self.get_width(current_font_height) - self.indent
         # The full max width will be passed on via TextLine to FPDF._render_styled_text_line().
         current_line = CurrentLine(
             max_width=max_width,
@@ -1840,7 +1860,7 @@ precedence over the start/end arguments.</dd>
                 current_fragment.font_size, current_font_height
             ):
                 current_font_height = current_fragment.font_size  # document units
-                max_width = self.get_width(current_font_height)
+                max_width = self.get_width(current_font_height) - self.indent
                 current_line.max_width = max_width
                 for margin in self.margins:
                     max_width -= float(margin)
@@ -1956,6 +1976,8 @@ size changing the vertical space occupied by a line of text. Default 1.0.</dd>
 at the beginning will be skipped. Default value: False.</dd>
 <dt><strong><code>first_line_indent</code></strong> :&ensp;<code>float</code>, optional</dt>
 <dd>left spacing before first line of text in paragraph.</dd>
+<dt><strong><code>indent</code></strong> :&ensp;<code>float</code>, optional</dt>
+<dd>reduces the available width on every line.</dd>
 </dl></div>
 <h3>Methods</h3>
 <dl>
@@ -1966,144 +1988,22 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L840-L975" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L874-L887" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_line(self) -&gt; Optional[TextLine]:
-    first_char = True  # &#34;Tw&#34; ignores the first character in a text object.
-    idx_last_forced_break = self.idx_last_forced_break
-    self.idx_last_forced_break = None
-
-    if self.fragment_index == len(self.fragments):
+    start = (self.fragment_index, self.character_index)
+    line = self._get_line()
+    if line is None:
         return None
-
-    current_font_height: float = 0
-
-    max_width = self.get_width(current_font_height)
-    # The full max width will be passed on via TextLine to FPDF._render_styled_text_line().
-    current_line = CurrentLine(
-        max_width=max_width,
-        print_sh=self.print_sh,
-        indent=self.first_line_indent if self._is_first_line else 0,
-    )
-    # For line wrapping we need to use the reduced width.
-    for margin in self.margins:
-        max_width -= float(margin)
-    if self._is_first_line:
-        max_width -= self.first_line_indent
-
-    if self.skip_leading_spaces:
-        # write_html() with TextColumns uses this, since it can&#39;t know in
-        # advance where the lines will be broken.
-        while self.fragment_index &lt; len(self.fragments):
-            if self.character_index &gt;= len(
-                self.fragments[self.fragment_index].characters
-            ):
-                self.character_index = 0
-                self.fragment_index += 1
-                continue
-            character = self.fragments[self.fragment_index].characters[
-                self.character_index
-            ]
-            if character == SPACE:
-                self.character_index += 1
-            else:
-                break
-
-    while self.fragment_index &lt; len(self.fragments):
-        current_fragment = self.fragments[self.fragment_index]
-
-        if self.character_index &gt;= len(current_fragment.characters):
-            self.character_index = 0
-            self.fragment_index += 1
-            continue
-
-        if FloatTolerance.greater_than(
-            current_fragment.font_size, current_font_height
-        ):
-            current_font_height = current_fragment.font_size  # document units
-            max_width = self.get_width(current_font_height)
-            current_line.max_width = max_width
-            for margin in self.margins:
-                max_width -= float(margin)
-            if self._is_first_line:
-                max_width -= self.first_line_indent
-
-        character = current_fragment.characters[self.character_index]
-        character_width = current_fragment.get_character_width(
-            character, self.print_sh, initial_cs=not first_char
-        )
-        first_char = False
-
-        if character in (NEWLINE, FORM_FEED):
-            self.character_index += 1
-            # The fragment carrying the line break may request a larger
-            # height than the text it terminates (this is how
-            # Paragraph.ln(h) passes on a custom height), and that height
-            # belongs to this line rather than to the following one.
-            current_line.height = max(
-                current_line.height, current_font_height * self.line_height
-            )
-            self._is_first_line = False
-            return current_line.manual_break(
-                Align.L if self.align == Align.J else self.align,
-                trailing_nl=character == NEWLINE,
-                trailing_form_feed=character == FORM_FEED,
-            )
-        if FloatTolerance.greater_than(
-            current_line.width + character_width, max_width
-        ):
-            self._is_first_line = False
-            if (
-                character in BREAKING_SPACE_SYMBOLS_STR
-            ):  # must come first, always drop a current space.
-                self.character_index += 1
-                return current_line.manual_break(self.align)
-            if self.wrapmode == WrapMode.CHAR:
-                # If the line ends with one or more spaces, then we want to get
-                # rid of them so it can be justified correctly.
-                current_line.trim_trailing_spaces()
-                return current_line.manual_break(self.align)
-            if current_line.automatic_break_possible():
-                (
-                    self.fragment_index,
-                    self.character_index,
-                    line,
-                ) = current_line.automatic_break(self.align)
-                self.character_index += 1
-                return line
-            if idx_last_forced_break == (
-                self.fragment_index,
-                self.character_index,
-            ):
-                raise FPDFException(
-                    &#34;Not enough horizontal space to render a single character&#34;
-                )
-            self.idx_last_forced_break = (
-                self.fragment_index,
-                self.character_index,
-            )
-            return current_line.manual_break(
-                Align.L if self.align == Align.J else self.align,
-            )
-
-        current_line.add_character(
-            character,
-            character_width,
-            current_fragment,
-            self.fragment_index,
-            self.character_index,
-            current_font_height * self.line_height,
-            current_fragment.link,
-        )
-
-        self.character_index += 1
-
-    if current_line.width:
-        self._is_first_line = False
-        return current_line.manual_break(
-            Align.L if self.align == Align.J else self.align,
-        )
-    return None</code></pre>
+    # the anchors of the fragments whose first character is on this line
+    end = (self.fragment_index, self.character_index)
+    anchors = [
+        anchor
+        for index in range(start[0], min(end[0] + 1, len(self.fragments)))
+        if start &lt;= (index, 0) &lt; end
+        for anchor in self.fragments[index].anchors
+    ]
+    return line._replace(anchors=tuple(anchors)) if anchors else line</code></pre>
 </details>
 <div class="desc"></div>
 </dd>
@@ -2117,7 +2017,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2139,7 +2039,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2156,7 +2056,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2173,7 +2073,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2190,7 +2090,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2207,7 +2107,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2224,7 +2124,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L582-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L614-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class SpaceHint(NamedTuple):
     original_fragment_index: int
@@ -2240,13 +2140,13 @@ at the beginning will be skipped. Default value: False.</dd>
 </dd>
 <dt id="fpdf.line_break.TextLine"><code class="flex name class">
 <span>class <span class="ident">TextLine</span></span>
-<span>(</span><span>fragments: Sequence[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>],<br>text_width: float,<br>number_of_spaces: int,<br>align: <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a>,<br>height: float,<br>max_width: float | None,<br>trailing_nl: bool = False,<br>trailing_form_feed: bool = False,<br>indent: float = 0)</span>
+<span>(</span><span>fragments: Sequence[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>],<br>text_width: float,<br>number_of_spaces: int,<br>align: <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a>,<br>height: float,<br>max_width: float | None,<br>trailing_nl: bool = False,<br>trailing_form_feed: bool = False,<br>indent: float = 0,<br>anchors: Sequence[str] = ())</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2258,8 +2158,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2282,7 +2184,7 @@ at the beginning will be skipped. Default value: False.</dd>
             )
         return ordered_fragments</code></pre>
 </details>
-<div class="desc"><p>TextLine(fragments, text_width, number_of_spaces, align, height, max_width, trailing_nl, trailing_form_feed, indent)</p></div>
+<div class="desc"><p>TextLine(fragments, text_width, number_of_spaces, align, height, max_width, trailing_nl, trailing_form_feed, indent, anchors)</p></div>
 <h3>Ancestors</h3>
 <ul class="hlist">
 <li>builtins.tuple</li>
@@ -2294,7 +2196,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2306,8 +2208,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2332,12 +2236,12 @@ at the beginning will be skipped. Default value: False.</dd>
 </details>
 <div class="desc"><p>Alias for field number 3</p></div>
 </dd>
-<dt id="fpdf.line_break.TextLine.fragments"><code class="name">var <span class="ident">fragments</span> : Sequence[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>]</code></dt>
+<dt id="fpdf.line_break.TextLine.anchors"><code class="name">var <span class="ident">anchors</span> : Sequence[str]</code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2349,8 +2253,55 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
+        if not self.fragments:
+            return []
+        directional_runs: list[list[Fragment]] = []
+        direction = None
+        for fragment in self.fragments:
+            if direction is not None and fragment.fragment_direction == direction:
+                directional_runs[-1].append(fragment)
+            else:
+                directional_runs.append([fragment])
+                direction = fragment.fragment_direction
+        if self.fragments[0].paragraph_direction == TextDirection.RTL or (
+            not self.fragments[0].paragraph_direction
+            and self.fragments[0].fragment_direction == TextDirection.RTL
+        ):
+            directional_runs = directional_runs[::-1]
+        ordered_fragments: list[Fragment] = []
+        for run in directional_runs:
+            ordered_fragments += (
+                run[::-1] if run[0].fragment_direction == TextDirection.RTL else run
+            )
+        return ordered_fragments</code></pre>
+</details>
+<div class="desc"><p>Alias for field number 9</p></div>
+</dd>
+<dt id="fpdf.line_break.TextLine.fragments"><code class="name">var <span class="ident">fragments</span> : Sequence[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>]</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">class TextLine(NamedTuple):
+    fragments: Sequence[Fragment]
+    text_width: float
+    number_of_spaces: int
+    align: Align
+    height: float
+    max_width: Optional[float]
+    trailing_nl: bool = False
+    trailing_form_feed: bool = False
+    indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
+
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2380,7 +2331,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2392,8 +2343,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2423,7 +2376,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2435,8 +2388,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2466,7 +2421,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2478,8 +2433,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2509,7 +2466,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2521,8 +2478,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2552,7 +2511,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2564,8 +2523,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2595,7 +2556,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2607,8 +2568,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2638,7 +2601,7 @@ at the beginning will be skipped. Default value: False.</dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L547-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L577-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TextLine(NamedTuple):
     fragments: Sequence[Fragment]
@@ -2650,8 +2613,10 @@ at the beginning will be skipped. Default value: False.</dd>
     trailing_nl: bool = False
     trailing_form_feed: bool = False
     indent: float = 0
+    # named destinations whose text starts on this line
+    anchors: Sequence[str] = ()
 
-    def get_ordered_fragments(self) -&gt; List[Fragment]:
+    def get_ordered_fragments(self) -&gt; list[Fragment]:
         if not self.fragments:
             return []
         directional_runs: list[list[Fragment]] = []
@@ -2680,15 +2645,15 @@ at the beginning will be skipped. Default value: False.</dd>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.line_break.TextLine.get_ordered_fragments"><code class="name flex">
-<span>def <span class="ident">get_ordered_fragments</span></span>(<span>self) ‑> List[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>]</span>
+<span>def <span class="ident">get_ordered_fragments</span></span>(<span>self) ‑> list[<a title="fpdf.line_break.Fragment" href="#fpdf.line_break.Fragment">Fragment</a>]</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L558-L579" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L590-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
-<pre><code class="python">def get_ordered_fragments(self) -&gt; List[Fragment]:
+<pre><code class="python">def get_ordered_fragments(self) -&gt; list[Fragment]:
     if not self.fragments:
         return []
     directional_runs: list[list[Fragment]] = []
@@ -2717,13 +2682,13 @@ at the beginning will be skipped. Default value: False.</dd>
 </dd>
 <dt id="fpdf.line_break.TotalPagesSubstitutionFragment"><code class="flex name class">
 <span>class <span class="ident">TotalPagesSubstitutionFragment</span></span>
-<span>(</span><span>*args: Any, dummy_width_string: str = '1', **kwargs: Any)</span>
+<span>(</span><span>*args: Any,<br>dummy_width_string: str = '1',<br>align: str | <a title="fpdf.enums.Align" href="enums.html#fpdf.enums.Align">Align</a> | None = Align.L,<br>**kwargs: Any)</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L435-L544" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L433-L574" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class TotalPagesSubstitutionFragment(Fragment):
     &#34;&#34;&#34;
@@ -2736,24 +2701,30 @@ at the beginning will be skipped. Default value: False.</dd>
     &#34;&#34;&#34;
 
     def __init__(
-        self, *args: Any, dummy_width_string: str = &#34;1&#34;, **kwargs: Any
+        self,
+        *args: Any,
+        dummy_width_string: str = &#34;1&#34;,
+        align: Optional[Align | str] = Align.L,
+        **kwargs: Any,
     ) -&gt; None:
         super().__init__(*args, **kwargs)
         self.uuid = uuid4()
         self.dummy_width_string = dummy_width_string
+        self.align = Align.coerce(align) if align is not None else Align.L
         # Use dummy_width_string for layout phase width calculation if characters are not empty (non-cloned)
         # and text shaping is active.
         if self.characters and self.graphics_state.text_shaping:
             self.characters = [dummy_width_string]
 
     def clone(
-        self, characters: Union[list[str], str] = &#34;&#34;, link: Optional[int | str] = None
+        self, characters: list[str] | str = &#34;&#34;, link: Optional[int | str] = None
     ) -&gt; &#34;TotalPagesSubstitutionFragment&#34;:
         clone_obj = cast(
             TotalPagesSubstitutionFragment,
             super().clone(characters=characters, link=link),
         )
         clone_obj.dummy_width_string = self.dummy_width_string
+        clone_obj.align = self.align
         return clone_obj
 
     def get_width(
@@ -2787,6 +2758,26 @@ at the beginning will be skipped. Default value: False.</dd>
         self._render_kwargs = kwargs
         return self.get_placeholder_string()
 
+    def _get_alias_shift(self, gap: float) -&gt; float:
+        align = self.align or Align.L
+        if align == Align.J:
+            warnings.warn(
+                &#34;Align.J (justify) is not supported for alias substitution and will fall back to Align.L (left).&#34;,
+                UserWarning,
+            )
+            align = Align.L
+        elif align == Align.X:
+            warnings.warn(
+                &#34;Align.X is treated as Align.C (center) for alias substitution.&#34;,
+                UserWarning,
+            )
+            align = Align.C
+        if align == Align.R:
+            return gap
+        if align == Align.C:
+            return gap / 2
+        return 0.0
+
     def render_text_substitution(self, replacement_text: str) -&gt; str:
         &#34;&#34;&#34;
         This method is invoked at the output phase. It calls `render_pdf_text()` from the superclass
@@ -2807,34 +2798,40 @@ at the beginning will be skipped. Default value: False.</dd>
                 UserWarning,
             )
 
-        shift = 0.0
+        shift = self._get_alias_shift(dummy_width - replacement_width)
+
         if (
-            self.graphics_state.text_shaping
-            and hasattr(self, &#34;_render_args&#34;)
+            hasattr(self, &#34;_render_args&#34;)
             and self._render_args
+            and len(self._render_args) &gt; 5
         ):
-            args = list(self._render_args)
-            if len(args) &gt; 3:
-                # adjust_x is at index 3: frag_ws, current_ws, word_spacing, adjust_x, adjust_y, h
-                shift = (dummy_width - replacement_width) / 2
+            pos_x, pos_y, h = self._render_args[3:6]
+            reset_tm = (
+                f&#34; 1 0 0 1 {(pos_x + dummy_width) * self.k:.2f} &#34;
+                f&#34;{(h - pos_y) * self.k:.2f} Tm&#34;
+            )
+
+            if self.is_ttf_font and self.text_shaping_parameters:
+                args = list(self._render_args)
                 args[3] += shift
                 self._render_args = tuple(args)
+                return (
+                    super().render_pdf_text(*self._render_args, **self._render_kwargs)
+                    + reset_tm
+                )
 
-        ret = super().render_pdf_text(*self._render_args, **self._render_kwargs)
+            if shift != 0.0:
+                set_tm = (
+                    f&#34;1 0 0 1 {(pos_x + shift) * self.k:.2f} &#34;
+                    f&#34;{(h - pos_y) * self.k:.2f} Tm &#34;
+                )
+                return (
+                    set_tm
+                    + super().render_pdf_text(*self._render_args, **self._render_kwargs)
+                    + reset_tm
+                )
 
-        if (
-            self.graphics_state.text_shaping
-            and hasattr(self, &#34;_render_args&#34;)
-            and self._render_args
-        ):
-            # Reset PDF cursor to the end of reserved space to prevent splitting subsequent text:
-            original_adjust_x = self._render_args[3] - shift
-            end_x = original_adjust_x + dummy_width
-            h = self._render_args[5]
-            pos_y = self._render_args[4]
-            ret += f&#34; 1 0 0 1 {end_x * self.k:.2f} {(h - pos_y) * self.k:.2f} Tm&#34;
-
-        return ret</code></pre>
+        return super().render_pdf_text(*self._render_args, **self._render_kwargs)</code></pre>
 </details>
 <div class="desc"><p>A special type of text fragment that represents a placeholder for the total number of pages
 in a PDF document.</p>
@@ -2854,16 +2851,17 @@ output is being produced.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L456-L464" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L459-L468" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def clone(
-    self, characters: Union[list[str], str] = &#34;&#34;, link: Optional[int | str] = None
+    self, characters: list[str] | str = &#34;&#34;, link: Optional[int | str] = None
 ) -&gt; &#34;TotalPagesSubstitutionFragment&#34;:
     clone_obj = cast(
         TotalPagesSubstitutionFragment,
         super().clone(characters=characters, link=link),
     )
     clone_obj.dummy_width_string = self.dummy_width_string
+    clone_obj.align = self.align
     return clone_obj</code></pre>
 </details>
 <div class="desc"></div>
@@ -2885,7 +2883,7 @@ output is being produced.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L477-L483" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L481-L487" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_placeholder_string(self) -&gt; str:
     &#34;&#34;&#34;
@@ -2910,7 +2908,7 @@ within the document.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L466-L475" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L470-L479" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_width(
     self,
@@ -2942,7 +2940,7 @@ within the document.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L485-L495" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L489-L499" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_pdf_text(self, *args: Any, **kwargs: Any) -&gt; str:
     &#34;&#34;&#34;
@@ -2968,7 +2966,7 @@ the necessary information and graphic state for the final substitution rendering
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/line_break.py#L497-L544" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/line_break.py#L521-L574" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def render_text_substitution(self, replacement_text: str) -&gt; str:
     &#34;&#34;&#34;
@@ -2990,34 +2988,40 @@ the necessary information and graphic state for the final substitution rendering
             UserWarning,
         )
 
-    shift = 0.0
+    shift = self._get_alias_shift(dummy_width - replacement_width)
+
     if (
-        self.graphics_state.text_shaping
-        and hasattr(self, &#34;_render_args&#34;)
+        hasattr(self, &#34;_render_args&#34;)
         and self._render_args
+        and len(self._render_args) &gt; 5
     ):
-        args = list(self._render_args)
-        if len(args) &gt; 3:
-            # adjust_x is at index 3: frag_ws, current_ws, word_spacing, adjust_x, adjust_y, h
-            shift = (dummy_width - replacement_width) / 2
+        pos_x, pos_y, h = self._render_args[3:6]
+        reset_tm = (
+            f&#34; 1 0 0 1 {(pos_x + dummy_width) * self.k:.2f} &#34;
+            f&#34;{(h - pos_y) * self.k:.2f} Tm&#34;
+        )
+
+        if self.is_ttf_font and self.text_shaping_parameters:
+            args = list(self._render_args)
             args[3] += shift
             self._render_args = tuple(args)
+            return (
+                super().render_pdf_text(*self._render_args, **self._render_kwargs)
+                + reset_tm
+            )
 
-    ret = super().render_pdf_text(*self._render_args, **self._render_kwargs)
+        if shift != 0.0:
+            set_tm = (
+                f&#34;1 0 0 1 {(pos_x + shift) * self.k:.2f} &#34;
+                f&#34;{(h - pos_y) * self.k:.2f} Tm &#34;
+            )
+            return (
+                set_tm
+                + super().render_pdf_text(*self._render_args, **self._render_kwargs)
+                + reset_tm
+            )
 
-    if (
-        self.graphics_state.text_shaping
-        and hasattr(self, &#34;_render_args&#34;)
-        and self._render_args
-    ):
-        # Reset PDF cursor to the end of reserved space to prevent splitting subsequent text:
-        original_adjust_x = self._render_args[3] - shift
-        end_x = original_adjust_x + dummy_width
-        h = self._render_args[5]
-        pos_y = self._render_args[4]
-        ret += f&#34; 1 0 0 1 {end_x * self.k:.2f} {(h - pos_y) * self.k:.2f} Tm&#34;
-
-    return ret</code></pre>
+    return super().render_pdf_text(*self._render_args, **self._render_kwargs)</code></pre>
 </details>
 <div class="desc"><p>This method is invoked at the output phase. It calls <code>render_pdf_text()</code> from the superclass
 to render the fragment with the preserved rendering state (stored in <code>_render_args</code> and <code>_render_kwargs</code>)
@@ -3123,6 +3127,7 @@ and insert the final text in place of the placeholder.</p></div>
 <h4><code><a title="fpdf.line_break.TextLine" href="#fpdf.line_break.TextLine">TextLine</a></code></h4>
 <ul class="">
 <li><code><a title="fpdf.line_break.TextLine.align" href="#fpdf.line_break.TextLine.align">align</a></code></li>
+<li><code><a title="fpdf.line_break.TextLine.anchors" href="#fpdf.line_break.TextLine.anchors">anchors</a></code></li>
 <li><code><a title="fpdf.line_break.TextLine.fragments" href="#fpdf.line_break.TextLine.fragments">fragments</a></code></li>
 <li><code><a title="fpdf.line_break.TextLine.get_ordered_fragments" href="#fpdf.line_break.TextLine.get_ordered_fragments">get_ordered_fragments</a></code></li>
 <li><code><a title="fpdf.line_break.TextLine.height" href="#fpdf.line_break.TextLine.height">height</a></code></li>

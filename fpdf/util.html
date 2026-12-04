@@ -55,7 +55,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L80-L85" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L142-L147" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def buffer_subst(buffer: bytearray, placeholder: str, value: str) -&gt; bytearray:
     buffer_size = len(buffer)
@@ -73,7 +73,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L212-L214" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L292-L294" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def builtin_srgb2014_bytes() -&gt; bytes:
     pkg = &#34;fpdf.data.color_profiles&#34;
@@ -88,13 +88,13 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L138-L158" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L202-L222" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def convert_unit(
     to_convert: Number | Iterable[Any],
-    old_unit: Union[str, Number],
-    new_unit: Union[str, Number],
-) -&gt; Union[float, tuple[Any, ...]]:
+    old_unit: str | Number,
+    new_unit: str | Number,
+) -&gt; float | tuple[Any, ...]:
     &#34;&#34;&#34;
      Convert a number or sequence of numbers from one unit to another.
 
@@ -130,7 +130,7 @@ new_unit (str, float, int): A unit accepted by <code><a title="fpdf.fpdf.FPDF" h
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L96-L110" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L158-L172" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def escape_parens(s: _StrBytes) -&gt; _StrBytes:
     &#34;&#34;&#34;Add a backslash character before , ( and )&#34;&#34;&#34;
@@ -157,7 +157,7 @@ new_unit (str, float, int): A unit accepted by <code><a title="fpdf.fpdf.FPDF" h
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L217-L230" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L297-L310" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def format_number(x: float, digits: int = 8) -&gt; str:
     # snap tiny values to zero to avoid &#34;-0&#34; and scientific notation
@@ -183,7 +183,7 @@ new_unit (str, float, int): A unit accepted by <code><a title="fpdf.fpdf.FPDF" h
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L233-L304" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L313-L384" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_parsed_unicode_range(
     unicode_range: str | Sequence[str | int | tuple[int, int]],
@@ -276,9 +276,9 @@ new_unit (str, float, int): A unit accepted by <code><a title="fpdf.fpdf.FPDF" h
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L113-L135" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L175-L199" class="git-link" target="_blank">Browse git</a>
 </summary>
-<pre><code class="python">def get_scale_factor(unit: Union[str, Number]) -&gt; float:
+<pre><code class="python">def get_scale_factor(unit: str | Number) -&gt; float:
     &#34;&#34;&#34;
     Get how many pts are in a unit. (k)
 
@@ -290,6 +290,8 @@ new_unit (str, float, int): A unit accepted by <code><a title="fpdf.fpdf.FPDF" h
         ValueError
     &#34;&#34;&#34;
     if isinstance(unit, NumberClass):
+        if not math.isfinite(unit) or unit &lt;= 0:
+            raise ValueError(f&#34;Unit must be a positive number: {unit}&#34;)
         return float(unit)
 
     if unit == &#34;pt&#34;:
@@ -324,7 +326,7 @@ ValueError</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L193-L202" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L270-L279" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def int2roman(n: int) -&gt; str:
     &#34;Convert an integer to Roman numeral&#34;
@@ -346,13 +348,16 @@ ValueError</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L205-L209" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L282-L289" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def int_to_letters(n: int) -&gt; str:
     &#34;Convert an integer to a letter value (A to Z for the first 26, then AA to ZZ, and so on)&#34;
-    if n &gt; 25:
-        return int_to_letters(int((n / 26) - 1)) + int_to_letters(n % 26)
-    return chr(n + ord(&#34;A&#34;))</code></pre>
+    letters = &#34;&#34;
+    n += 1
+    while n &gt; 0:
+        n, remainder = divmod(n - 1, 26)
+        letters = chr(remainder + ord(&#34;A&#34;)) + letters
+    return letters</code></pre>
 </details>
 <div class="desc"><p>Convert an integer to a letter value (A to Z for the first 26, then AA to ZZ, and so on)</p></div>
 </dd>
@@ -363,7 +368,7 @@ ValueError</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L161-L173" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L238-L250" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def number_to_str(number: Number) -&gt; str:
     &#34;&#34;&#34;
@@ -390,6 +395,60 @@ ValueError</p></div>
 -----=
 The number's string representation.</p></div>
 </dd>
+<dt id="fpdf.util.resolve_length"><code class="name flex">
+<span>def <span class="ident">resolve_length</span></span>(<span>length_str: str, default_unit: str = 'pt') ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L78-L95" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">def resolve_length(length_str: str, default_unit: str = &#34;pt&#34;) -&gt; float:
+    &#34;&#34;&#34;Convert a length unit to our canonical length unit, pt.&#34;&#34;&#34;
+    match = unit_splitter.match(length_str)
+    if match is None:
+        raise ValueError(f&#34;Unable to parse &#39;{length_str}&#39; as a length&#34;) from None
+    value, unit = match.groups()
+    if not unit:
+        unit = default_unit
+
+    try:
+        return float(value) * absolute_length_units[unit]
+    except KeyError:
+        if unit in relative_length_units:
+            raise ValueError(
+                f&#34;{length_str} uses unsupported relative length {unit}&#34;
+            ) from None
+
+        raise ValueError(f&#34;{length_str} contains unrecognized unit {unit}&#34;) from None</code></pre>
+</details>
+<div class="desc"><p>Convert a length unit to our canonical length unit, pt.</p></div>
+</dd>
+<dt id="fpdf.util.trim_trailing_zeros"><code class="name flex">
+<span>def <span class="ident">trim_trailing_zeros</span></span>(<span>value: str) ‑> str</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L225-L235" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">def trim_trailing_zeros(value: str) -&gt; str:
+    &#34;&#34;&#34;Remove redundant fractional zeros from an already formatted number.
+
+    Preserve its precision, integer zeros, exponent, and sign (including -0).
+    &#34;&#34;&#34;
+    mantissa, separator, exponent = value.partition(&#34;e&#34;)
+    if not separator:
+        mantissa, separator, exponent = value.partition(&#34;E&#34;)
+    if &#34;.&#34; in mantissa:
+        mantissa = mantissa.rstrip(&#34;0&#34;).rstrip(&#34;.&#34;)
+    return mantissa + separator + exponent</code></pre>
+</details>
+<div class="desc"><p>Remove redundant fractional zeros from an already formatted number.</p>
+<p>Preserve its precision, integer zeros, exponent, and sign (including -0).</p></div>
+</dd>
 </dl>
 </section>
 <section>
@@ -402,7 +461,7 @@ The number's string representation.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L307-L345" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L387-L425" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class FloatTolerance:
     &#34;&#34;&#34;Utility class for floating point math with a defined tolerance.&#34;&#34;&#34;
@@ -506,7 +565,7 @@ The number's string representation.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L40-L77" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L98-L139" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Padding(NamedTuple):
     top: float = 0
@@ -515,12 +574,16 @@ The number's string representation.</p></div>
     left: float = 0
 
     @classmethod
-    def new(cls, padding: Union[Number, Sequence[Number], &#34;Padding&#34;]) -&gt; &#34;Padding&#34;:
+    def new(cls, padding: &#34;Number | Sequence[Number] | Padding&#34;) -&gt; &#34;Padding&#34;:
         &#34;&#34;&#34;Return a 4-tuple of padding values from a single value or a 2, 3 or 4-tuple according to CSS rules&#34;&#34;&#34;
+        if isinstance(padding, Padding):
+            return padding
         if isinstance(padding, NumberClass):
-            return Padding(
-                float(padding), float(padding), float(padding), float(padding)
-            )
+            val = float(padding)
+            return Padding(val, val, val, val)
+        if len(padding) == 1:
+            val = float(padding[0])
+            return Padding(val, val, val, val)
         if len(padding) == 2:
             return Padding(
                 float(padding[0]),
@@ -544,7 +607,7 @@ The number's string representation.</p></div>
             )
 
         raise ValueError(
-            f&#34;padding shall be a number or a sequence of 2, 3 or 4 numbers, got {str(padding)}&#34;
+            f&#34;padding shall be a number or a sequence of 1, 2, 3 or 4 numbers, got {str(padding)}&#34;
         )</code></pre>
 </details>
 <div class="desc"><p>Padding(top, right, bottom, left)</p></div>
@@ -555,7 +618,7 @@ The number's string representation.</p></div>
 <h3>Static methods</h3>
 <dl>
 <dt id="fpdf.util.Padding.new"><code class="name flex">
-<span>def <span class="ident">new</span></span>(<span>padding: int | float | decimal.Decimal | Sequence[int | float | decimal.Decimal] | <a title="fpdf.util.Padding" href="#fpdf.util.Padding">Padding</a>) ‑> <a title="fpdf.util.Padding" href="#fpdf.util.Padding">Padding</a></span>
+<span>def <span class="ident">new</span></span>(<span>padding: Number | Sequence[Number] | <a title="fpdf.util.Padding" href="#fpdf.util.Padding">Padding</a>) ‑> <a title="fpdf.util.Padding" href="#fpdf.util.Padding">Padding</a></span>
 </code></dt>
 <dd>
 <div class="desc"><p>Return a 4-tuple of padding values from a single value or a 2, 3 or 4-tuple according to CSS rules</p></div>
@@ -568,7 +631,7 @@ The number's string representation.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L40-L77" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L98-L139" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Padding(NamedTuple):
     top: float = 0
@@ -577,12 +640,16 @@ The number's string representation.</p></div>
     left: float = 0
 
     @classmethod
-    def new(cls, padding: Union[Number, Sequence[Number], &#34;Padding&#34;]) -&gt; &#34;Padding&#34;:
+    def new(cls, padding: &#34;Number | Sequence[Number] | Padding&#34;) -&gt; &#34;Padding&#34;:
         &#34;&#34;&#34;Return a 4-tuple of padding values from a single value or a 2, 3 or 4-tuple according to CSS rules&#34;&#34;&#34;
+        if isinstance(padding, Padding):
+            return padding
         if isinstance(padding, NumberClass):
-            return Padding(
-                float(padding), float(padding), float(padding), float(padding)
-            )
+            val = float(padding)
+            return Padding(val, val, val, val)
+        if len(padding) == 1:
+            val = float(padding[0])
+            return Padding(val, val, val, val)
         if len(padding) == 2:
             return Padding(
                 float(padding[0]),
@@ -606,7 +673,7 @@ The number's string representation.</p></div>
             )
 
         raise ValueError(
-            f&#34;padding shall be a number or a sequence of 2, 3 or 4 numbers, got {str(padding)}&#34;
+            f&#34;padding shall be a number or a sequence of 1, 2, 3 or 4 numbers, got {str(padding)}&#34;
         )</code></pre>
 </details>
 <div class="desc"><p>Alias for field number 2</p></div>
@@ -616,7 +683,7 @@ The number's string representation.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L40-L77" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L98-L139" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Padding(NamedTuple):
     top: float = 0
@@ -625,12 +692,16 @@ The number's string representation.</p></div>
     left: float = 0
 
     @classmethod
-    def new(cls, padding: Union[Number, Sequence[Number], &#34;Padding&#34;]) -&gt; &#34;Padding&#34;:
+    def new(cls, padding: &#34;Number | Sequence[Number] | Padding&#34;) -&gt; &#34;Padding&#34;:
         &#34;&#34;&#34;Return a 4-tuple of padding values from a single value or a 2, 3 or 4-tuple according to CSS rules&#34;&#34;&#34;
+        if isinstance(padding, Padding):
+            return padding
         if isinstance(padding, NumberClass):
-            return Padding(
-                float(padding), float(padding), float(padding), float(padding)
-            )
+            val = float(padding)
+            return Padding(val, val, val, val)
+        if len(padding) == 1:
+            val = float(padding[0])
+            return Padding(val, val, val, val)
         if len(padding) == 2:
             return Padding(
                 float(padding[0]),
@@ -654,7 +725,7 @@ The number's string representation.</p></div>
             )
 
         raise ValueError(
-            f&#34;padding shall be a number or a sequence of 2, 3 or 4 numbers, got {str(padding)}&#34;
+            f&#34;padding shall be a number or a sequence of 1, 2, 3 or 4 numbers, got {str(padding)}&#34;
         )</code></pre>
 </details>
 <div class="desc"><p>Alias for field number 3</p></div>
@@ -664,7 +735,7 @@ The number's string representation.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L40-L77" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L98-L139" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Padding(NamedTuple):
     top: float = 0
@@ -673,12 +744,16 @@ The number's string representation.</p></div>
     left: float = 0
 
     @classmethod
-    def new(cls, padding: Union[Number, Sequence[Number], &#34;Padding&#34;]) -&gt; &#34;Padding&#34;:
+    def new(cls, padding: &#34;Number | Sequence[Number] | Padding&#34;) -&gt; &#34;Padding&#34;:
         &#34;&#34;&#34;Return a 4-tuple of padding values from a single value or a 2, 3 or 4-tuple according to CSS rules&#34;&#34;&#34;
+        if isinstance(padding, Padding):
+            return padding
         if isinstance(padding, NumberClass):
-            return Padding(
-                float(padding), float(padding), float(padding), float(padding)
-            )
+            val = float(padding)
+            return Padding(val, val, val, val)
+        if len(padding) == 1:
+            val = float(padding[0])
+            return Padding(val, val, val, val)
         if len(padding) == 2:
             return Padding(
                 float(padding[0]),
@@ -702,7 +777,7 @@ The number's string representation.</p></div>
             )
 
         raise ValueError(
-            f&#34;padding shall be a number or a sequence of 2, 3 or 4 numbers, got {str(padding)}&#34;
+            f&#34;padding shall be a number or a sequence of 1, 2, 3 or 4 numbers, got {str(padding)}&#34;
         )</code></pre>
 </details>
 <div class="desc"><p>Alias for field number 1</p></div>
@@ -712,7 +787,7 @@ The number's string representation.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/util.py#L40-L77" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/util.py#L98-L139" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class Padding(NamedTuple):
     top: float = 0
@@ -721,12 +796,16 @@ The number's string representation.</p></div>
     left: float = 0
 
     @classmethod
-    def new(cls, padding: Union[Number, Sequence[Number], &#34;Padding&#34;]) -&gt; &#34;Padding&#34;:
+    def new(cls, padding: &#34;Number | Sequence[Number] | Padding&#34;) -&gt; &#34;Padding&#34;:
         &#34;&#34;&#34;Return a 4-tuple of padding values from a single value or a 2, 3 or 4-tuple according to CSS rules&#34;&#34;&#34;
+        if isinstance(padding, Padding):
+            return padding
         if isinstance(padding, NumberClass):
-            return Padding(
-                float(padding), float(padding), float(padding), float(padding)
-            )
+            val = float(padding)
+            return Padding(val, val, val, val)
+        if len(padding) == 1:
+            val = float(padding[0])
+            return Padding(val, val, val, val)
         if len(padding) == 2:
             return Padding(
                 float(padding[0]),
@@ -750,7 +829,7 @@ The number's string representation.</p></div>
             )
 
         raise ValueError(
-            f&#34;padding shall be a number or a sequence of 2, 3 or 4 numbers, got {str(padding)}&#34;
+            f&#34;padding shall be a number or a sequence of 1, 2, 3 or 4 numbers, got {str(padding)}&#34;
         )</code></pre>
 </details>
 <div class="desc"><p>Alias for field number 0</p></div>
@@ -782,6 +861,8 @@ The number's string representation.</p></div>
 <li><code><a title="fpdf.util.int2roman" href="#fpdf.util.int2roman">int2roman</a></code></li>
 <li><code><a title="fpdf.util.int_to_letters" href="#fpdf.util.int_to_letters">int_to_letters</a></code></li>
 <li><code><a title="fpdf.util.number_to_str" href="#fpdf.util.number_to_str">number_to_str</a></code></li>
+<li><code><a title="fpdf.util.resolve_length" href="#fpdf.util.resolve_length">resolve_length</a></code></li>
+<li><code><a title="fpdf.util.trim_trailing_zeros" href="#fpdf.util.trim_trailing_zeros">trim_trailing_zeros</a></code></li>
 </ul>
 </li>
 <li><h3><a href="#header-classes">Classes</a></h3>

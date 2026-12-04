@@ -57,7 +57,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L2442-L2455" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L2527-L2540" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def blend_group_to_xobject(
     group: &#34;BlendGroup&#34;, resource_catalog: ResourceCatalog
@@ -83,7 +83,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L2429-L2439" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L2514-L2524" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def soft_mask_path_to_xobject(
     path: PaintSoftMask | ImageSoftMask, resource_catalog: ResourceCatalog
@@ -106,7 +106,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L2247-L2269" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L2389-L2411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def stream_content_for_raster_image(
     info: RasterImageInfo,
@@ -147,7 +147,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L267-L282" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L268-L283" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class AcroForm:
     def __init__(self, fields: PDFArray, sig_flags: int):
@@ -176,7 +176,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L272-L282" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L273-L283" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -201,7 +201,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L142-L147" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L143-L148" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class CIDSystemInfo(PDFObject):
     def __init__(self) -&gt; None:
@@ -218,17 +218,17 @@ in non-backward-compatible ways.</p>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.CIDSystemInfo.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.CIDSystemInfo.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -246,7 +246,7 @@ in non-backward-compatible ways.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L90-L96" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L91-L97" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class ContentWithoutID(ABC):
 
@@ -277,7 +277,7 @@ inheritance.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L92-L96" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L93-L97" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@abstractmethod
 def serialize(
@@ -297,7 +297,7 @@ def serialize(
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -401,7 +401,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -481,7 +481,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -561,7 +561,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -641,7 +641,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -721,7 +721,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -801,7 +801,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -881,7 +881,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L681-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L701-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputIntentDictionary:
     &#34;&#34;&#34;
@@ -966,7 +966,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L740-L750" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L760-L770" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -992,7 +992,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L1010-L2244" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L1055-L2386" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class OutputProducer:
     &#34;Generates the final bytearray representing the PDF document, based on a FPDF instance.&#34;
@@ -1342,7 +1342,13 @@ readable description of profile</p></div>
                 # 2. make a subset
                 # notdef_outline=True means that keeps the white box for the .notdef glyph
                 # recommended_glyphs=True means that adds the .notdef, .null, CR, and space glyphs
-                options = ftsubset.Options(notdef_outline=True, recommended_glyphs=True)
+                # Strip some name metadata for compatibility with FontTools &lt;4.69.
+                # Reevaluate this restriction later.
+                options = ftsubset.Options(
+                    notdef_outline=True,
+                    recommended_glyphs=True,
+                    name_IDs=list(range(7)),
+                )
                 # dropping some tables that currently not used:
                 options.drop_tables += [
                     &#34;FFTM&#34;,  # FontForge Timestamp table - cf. https://github.com/py-pdf/fpdf2/issues/600
@@ -1360,6 +1366,8 @@ readable description of profile</p></div>
                     &#34;EBDT&#34;,  # Embedded Bitmap Data Table
                     &#34;EBLC&#34;,  # Embedded Bitmap Location Table
                     &#34;EBSC&#34;,  # Embedded Bitmap Scaling Table
+                    &#34;bdat&#34;,  # Apple&#39;s Bitmap Data table, the EBDT of Apple fonts
+                    &#34;bloc&#34;,  # Apple&#39;s Bitmap Location table, the EBLC of Apple fonts
                     &#34;SVG &#34;,  # SVG table
                     &#34;CPAL&#34;,  # Color Palette table
                     &#34;COLR&#34;,  # Color table
@@ -1396,19 +1404,32 @@ readable description of profile</p></div>
                 self._add_pdf_obj(composite_font_obj, &#34;fonts&#34;)
                 font_objs_per_index[font.i] = composite_font_obj
 
-                # A CIDFont whose glyph descriptions are based on TrueType or CFF technology
+                # CFF fonts are OpenType fonts with glyph outlines in Compact Font
+                # Format; embed them as CIDFontType0 with the bare CFF program
+                # (ISO 32000-1, 9.9)
+                # - CID-keyed: the charset of the CFF program maps CIDs to glyphs
                 is_cff_cid = font.is_cff and font.is_cid_keyed
-                if is_cff_cid and &#34;CFF &#34; in font.ttfont:
+                # - name-keyed: CIDs are glyph indices (ISO 32000-1, 9.7.4.2)
+                is_cff_name_keyed = (
+                    font.is_cff
+                    and not font.is_cid_keyed
+                    # A CFF2 table cannot be embedded as CIDFontType0C
+                    and &#34;CFF &#34; in font.ttfont
+                )
+                is_cff_font = is_cff_cid or is_cff_name_keyed
+                if is_cff_font and &#34;CFF &#34; in font.ttfont:
                     ttfontstream = font.ttfont[&#34;CFF &#34;].compile(font.ttfont)
                 code_to_cid: Optional[dict[int, int]] = None
                 cid_widths: Optional[dict[int, int]] = None
-                if is_cff_cid:
+                if is_cff_font:
                     code_to_cid = {}
                     cid_widths = {}
                     for glyph, code_mapped in font.subset.items():
                         if glyph is None:
                             continue
-                        if (
+                        if is_cff_name_keyed:
+                            cid = code_to_glyph[code_mapped]
+                        elif (
                             glyph.glyph_name.startswith(&#34;cid&#34;)
                             and glyph.glyph_name[3:].isdigit()
                         ):
@@ -1425,12 +1446,12 @@ readable description of profile</p></div>
                         code_to_cid[code_mapped] = cid
                         cid_widths[cid] = glyph.glyph_width
                 cid_font_obj = PDFFont(
-                    subtype=&#34;CIDFontType0&#34; if is_cff_cid else &#34;CIDFontType2&#34;,
+                    subtype=&#34;CIDFontType0&#34; if is_cff_font else &#34;CIDFontType2&#34;,
                     base_font=fontname,
                     d_w=font.desc.missing_width,
                     w=(
                         _cid_font_widths(cid_widths)
-                        if is_cff_cid and cid_widths
+                        if is_cff_font and cid_widths
                         else _tt_font_widths(font)
                     ),
                 )
@@ -1487,12 +1508,22 @@ readable description of profile</p></div>
                 self._add_pdf_obj(to_unicode_obj, &#34;fonts&#34;)
                 composite_font_obj.to_unicode = to_unicode_obj
 
-                if is_cff_cid and code_to_cid:
-                    registry = &#34;Adobe&#34;
-                    ordering = &#34;Identity&#34;
-                    supplement = 0
-                    if font.cff_ros:
-                        registry, ordering, supplement = font.cff_ros
+                # Character collection of CFF fonts, to be declared alike by the
+                # CIDFont and its encoding CMap; CIDs of name-keyed fonts are specific
+                # to the font
+                identity_ros = (&#34;Adobe&#34;, &#34;Identity&#34;, 0)
+                registry, ordering, supplement = font.cff_ros or identity_ros
+                cid_system_info_obj = CIDSystemInfo()
+                if is_cff_font:
+                    cid_system_info_obj.registry = PDFString(registry, encrypt=True)
+                    cid_system_info_obj.ordering = PDFString(ordering, encrypt=True)
+                    cid_system_info_obj.supplement = supplement
+                self._add_pdf_obj(cid_system_info_obj, &#34;fonts&#34;)
+                cid_font_obj.c_i_d_system_info = cid_system_info_obj
+
+                if is_cff_font and code_to_cid:
+                    # Encoding CMap (type 1), unlike the ToUnicode CMap (type 2)
+                    cmap_name = f&#34;{registry}-{ordering}-H&#34;
                     cid_mapping = [
                         f&#34;&lt;{code:04X}&gt; {cid}\n&#34;
                         for code, cid in sorted(code_to_cid.items())
@@ -1507,8 +1538,8 @@ readable description of profile</p></div>
                             f&#34;/Ordering ({ordering})\n&#34;
                             f&#34;/Supplement {supplement}\n&#34;
                             &#34;&gt;&gt; def\n&#34;
-                            f&#34;/CMapName /{registry}-{ordering}-UCS def\n&#34;
-                            &#34;/CMapType 2 def\n&#34;
+                            f&#34;/CMapName /{cmap_name} def\n&#34;
+                            &#34;/CMapType 1 def\n&#34;
                             &#34;1 begincodespacerange\n&#34;
                             &#34;&lt;0000&gt; &lt;FFFF&gt;\n&#34;
                             &#34;endcodespacerange\n&#34;
@@ -1521,29 +1552,18 @@ readable description of profile</p></div>
                     )
                     encoding_cmap_obj.type = Name(&#34;CMap&#34;)  # type: ignore[attr-defined]
                     encoding_cmap_obj.c_map_name = Name(  # type: ignore[attr-defined]
-                        f&#34;{registry}-{ordering}-UCS&#34;
+                        cmap_name
                     )
-                    encoding_cmap_obj.c_i_d_system_info = Raw(  # type: ignore[attr-defined]
-                        f&#34;&lt;&lt; /Registry ({registry}) /Ordering ({ordering}) /Supplement {supplement} &gt;&gt;&#34;
-                    )
+                    encoding_cmap_obj.c_i_d_system_info = cid_system_info_obj  # type: ignore[attr-defined]
                     self._add_pdf_obj(encoding_cmap_obj, &#34;fonts&#34;)
                     composite_font_obj.encoding = encoding_cmap_obj  # type: ignore[assignment]
-
-                cid_system_info_obj = CIDSystemInfo()
-                if is_cff_cid and font.cff_ros:
-                    registry, ordering, supplement = font.cff_ros
-                    cid_system_info_obj.registry = PDFString(registry, encrypt=True)
-                    cid_system_info_obj.ordering = PDFString(ordering, encrypt=True)
-                    cid_system_info_obj.supplement = supplement
-                self._add_pdf_obj(cid_system_info_obj, &#34;fonts&#34;)
-                cid_font_obj.c_i_d_system_info = cid_system_info_obj
 
                 font_descriptor_obj = font.desc
                 font_descriptor_obj.font_name = Name(fontname)
                 self._add_pdf_obj(font_descriptor_obj, &#34;fonts&#34;)
                 cid_font_obj.font_descriptor = font_descriptor_obj
 
-                if not is_cff_cid:
+                if not is_cff_font:
                     # Embed CIDToGIDMap
                     # A specification of the mapping from CIDs to glyph indices
                     cid_to_gid_list = [&#34;\x00&#34;] * 256 * 256 * 2
@@ -1559,11 +1579,30 @@ readable description of profile</p></div>
                     self._add_pdf_obj(cid_to_gid_map_obj, &#34;fonts&#34;)
                     cid_font_obj.c_i_d_to_g_i_d_map = cid_to_gid_map_obj
 
+                compliance = self.fpdf._compliance
+                if compliance and compliance.profile == &#34;PDFA&#34; and compliance.part == 1:
+                    # PDF/A-1 requires a CIDSet identifying the CIDs present in
+                    # the embedded font subset (veraPDF rule 6.3.5-3). It is
+                    # optional in later parts and deprecated since PDF 2.0.
+                    cids_present = {0}
+                    if is_cff_font and code_to_cid:
+                        cids_present.update(code_to_cid.values())
+                    else:
+                        cids_present.update(code_to_glyph)
+                    cid_set = bytearray(max(cids_present) // 8 + 1)
+                    for cid in cids_present:
+                        cid_set[cid // 8] |= 0x80 &gt;&gt; (cid % 8)
+                    cid_set_obj = PDFContentStream(
+                        contents=bytes(cid_set), compress=True
+                    )
+                    self._add_pdf_obj(cid_set_obj, &#34;fonts&#34;)
+                    font_descriptor_obj.c_i_d_set = cid_set_obj  # type: ignore[attr-defined]
+
                 font_file_cs_obj = PDFFontStream(contents=ttfontstream)
-                if is_cff_cid:
+                if is_cff_font:
                     font_file_cs_obj.subtype = Name(&#34;CIDFontType0C&#34;)  # type: ignore[attr-defined]
                 self._add_pdf_obj(font_file_cs_obj, &#34;fonts&#34;)
-                if is_cff_cid:
+                if is_cff_font:
                     font_descriptor_obj.font_file3 = font_file_cs_obj  # type: ignore[attr-defined]
                 else:
                     font_descriptor_obj.font_file2 = font_file_cs_obj  # type: ignore[attr-defined]
@@ -1718,7 +1757,10 @@ readable description of profile</p></div>
         &#34;&#34;&#34;Append soft-mask Form XObjects after patterns exist so we can resolve /Pattern ids.&#34;&#34;&#34;
         for soft_mask in self.fpdf._resource_catalog.soft_mask_xobjects:
             soft_mask.resources = soft_mask._path.get_resource_dictionary(  # type: ignore[attr-defined]
-                gfxstate_objs_per_name, pattern_objs_per_name, img_objs_per_index
+                gfxstate_objs_per_name,
+                pattern_objs_per_name,
+                img_objs_per_index,
+                self.fpdf._resource_catalog.pattern_color_spaces,
             )
             self.pdf_objs.append(soft_mask)
 
@@ -1750,6 +1792,7 @@ readable description of profile</p></div>
                     shading_objs_per_name,
                     font_objs_per_index,
                     img_objs_per_index,
+                    self.fpdf._resource_catalog.pattern_color_spaces,
                 )
 
     def _add_shadings(self) -&gt; dict[str, Shading | MeshShading]:
@@ -1802,6 +1845,40 @@ readable description of profile</p></div>
         self._add_soft_masks(
             gfxstate_objs_per_name, pattern_objs_per_name, img_objs_per_index
         )
+        # Tile streams have their own resource scope. Resolve references only
+        # after all resource objects (including nested patterns) have IDs.
+        for tile in pattern_objs_per_name.values():
+            if tile.pattern_type == 1:
+                used = tile._resources_used
+                resources = self._add_resources_dict(
+                    {
+                        i: obj
+                        for i, obj in font_objs_per_index.items()
+                        if (PDFResourceType.FONT, str(i)) in used
+                    },
+                    {
+                        i: obj
+                        for i, obj in img_objs_per_index.items()
+                        if (PDFResourceType.X_OBJECT, str(i)) in used
+                    },
+                    {
+                        name: obj
+                        for name, obj in gfxstate_objs_per_name.items()
+                        if (PDFResourceType.EXT_G_STATE, name) in used
+                    },
+                    {},
+                    {
+                        name: obj
+                        for name, obj in pattern_objs_per_name.items()
+                        if (PDFResourceType.PATTERN, name) in used
+                    },
+                    color_spaces={
+                        name: base
+                        for name, base in self.fpdf._resource_catalog.pattern_color_spaces.items()
+                        if (PDFResourceType.COLOR_SPACE, name) in used
+                    },
+                )
+                tile.resources = resources.ref
         # Insert /Resources dicts:
         if self.fpdf.single_resources_object:
             resources_dict_obj = self._add_resources_dict(
@@ -1811,6 +1888,7 @@ readable description of profile</p></div>
                 shading_objs_per_name,
                 pattern_objs_per_name,
                 self._ocg_objs_per_name,
+                color_spaces=self.fpdf._resource_catalog.pattern_color_spaces,
             )
             for page_obj in page_objs:
                 page_obj.resources = resources_dict_obj
@@ -1862,6 +1940,14 @@ readable description of profile</p></div>
                     page_shading_objs_per_name,
                     page_pattern_objs_per_name,
                     page_properties_objs_per_name,
+                    color_spaces={
+                        name: base
+                        for name, base in self.fpdf._resource_catalog.pattern_color_spaces.items()
+                        if name
+                        in self.fpdf._resource_catalog.get_resources_per_page(
+                            page_number, PDFResourceType.COLOR_SPACE
+                        )
+                    },
                 )
 
     def _add_resources_dict(
@@ -1872,6 +1958,7 @@ readable description of profile</p></div>
         shading_objs_per_name: dict[str, Shading | MeshShading],
         pattern_objs_per_name: dict[str, Pattern],
         properties_objs_per_name: Optional[dict[str, &#34;PDFOptionalContentGroup&#34;]] = None,
+        color_spaces: Optional[dict[str, str]] = None,
     ) -&gt; PDFResources:
         # From section 10.1, &#34;Procedure sets&#34;, of PDF 1.7 spec:
         # &gt; Beginning with PDF 1.4, this feature is considered obsolete.
@@ -1937,6 +2024,16 @@ readable description of profile</p></div>
             shading=shading,
             pattern=pattern,
             properties=properties,
+            color_space=(
+                pdf_dict(
+                    {
+                        f&#34;/{name}&#34;: f&#34;[/Pattern /{base}]&#34;
+                        for name, base in sorted(color_spaces.items())
+                    }
+                )
+                if color_spaces
+                else None
+            ),
         )
         self._add_pdf_obj(resources_obj)
         return resources_obj
@@ -2153,7 +2250,7 @@ readable description of profile</p></div>
                 &#34;/XYZ&#34;,
                 &#34;null&#34;,
                 &#34;null&#34;,
-                str(cast(float, fpdf.zoom_mode) / 100),
+                _format_pdf_number(cast(float, fpdf.zoom_mode) / 100),
             ]
         catalog_obj.open_action = pdf_list(zoom_config)
         if struct_tree_root_obj:
@@ -2244,7 +2341,7 @@ readable description of profile</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L1026-L1157" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L1071-L1202" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def bufferize(self) -&gt; bytearray:
     &#34;&#34;&#34;
@@ -2393,7 +2490,7 @@ plus a few other properties on PDFPage instances</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L285-L312" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L286-L313" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFCatalog(PDFObject):
     def __init__(
@@ -2432,17 +2529,17 @@ plus a few other properties on PDFPage instances</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFCatalog.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFCatalog.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -2461,7 +2558,7 @@ plus a few other properties on PDFPage instances</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L619-L630" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L639-L650" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFExtGState(PDFObject):
     def __init__(self, dict_as_str: str) -&gt; None:
@@ -2484,14 +2581,14 @@ plus a few other properties on PDFPage instances</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFExtGState.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFExtGState.serialize"><code class="name flex">
 <span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, typing.Any] | None = None) ‑> str</span>
@@ -2504,7 +2601,7 @@ plus a few other properties on PDFPage instances</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L625-L630" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L645-L650" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self,
@@ -2525,7 +2622,7 @@ plus a few other properties on PDFPage instances</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L119-L139" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L120-L140" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFFont(PDFObject):
     def __init__(
@@ -2557,17 +2654,17 @@ plus a few other properties on PDFPage instances</p></div>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFFont.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFFont.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -2586,7 +2683,7 @@ plus a few other properties on PDFPage instances</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L353-L356" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L356-L359" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFFontStream(PDFContentStream):
     def __init__(self, contents: bytes) -&gt; None:
@@ -2609,10 +2706,10 @@ plus a few other properties on PDFPage instances</p></div>
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFContentStream" href="syntax.html#fpdf.syntax.PDFContentStream">PDFContentStream</a></code>.<code><a title="fpdf.syntax.PDFContentStream.content_stream" href="syntax.html#fpdf.syntax.PDFContentStream.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFFontStream.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -2631,7 +2728,7 @@ plus a few other properties on PDFPage instances</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L99-L116" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L100-L117" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFHeader(ContentWithoutID):
     &#34;&#34;&#34;
@@ -2672,7 +2769,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L113-L116" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L114-L117" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self, _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None
@@ -2691,7 +2788,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L411-L437" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L414-L440" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFICCProfile(PDFContentStream):
     &#34;&#34;&#34;
@@ -2744,7 +2841,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L411-L437" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L414-L440" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFICCProfile(PDFContentStream):
     &#34;&#34;&#34;
@@ -2781,7 +2878,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L411-L437" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L414-L440" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFICCProfile(PDFContentStream):
     &#34;&#34;&#34;
@@ -2818,7 +2915,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L411-L437" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L414-L440" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFICCProfile(PDFContentStream):
     &#34;&#34;&#34;
@@ -2855,7 +2952,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L411-L437" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L414-L440" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFICCProfile(PDFContentStream):
     &#34;&#34;&#34;
@@ -2898,10 +2995,10 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFContentStream" href="syntax.html#fpdf.syntax.PDFContentStream">PDFContentStream</a></code>.<code><a title="fpdf.syntax.PDFContentStream.content_stream" href="syntax.html#fpdf.syntax.PDFContentStream.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFICCProfile.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -2920,7 +3017,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L242-L264" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L243-L265" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFInfo(PDFObject):
     def __init__(
@@ -2954,17 +3051,17 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFInfo.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFInfo.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -2983,7 +3080,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L336-L350" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L339-L353" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFOptionalContentGroup(PDFObject):
     &#34;An Optional Content Group, used to show/hide content on screen or in print.&#34;
@@ -3009,17 +3106,17 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFOptionalContentGroup.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFOptionalContentGroup.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -3038,7 +3135,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3110,27 +3207,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3161,7 +3238,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3233,27 +3310,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3279,7 +3336,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3351,27 +3408,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3397,7 +3434,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3469,27 +3506,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3515,7 +3532,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3587,27 +3604,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3633,7 +3630,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3705,27 +3702,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3751,7 +3728,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3823,27 +3800,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3869,7 +3826,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -3941,27 +3898,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -3987,7 +3924,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -4059,27 +3996,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -4105,7 +4022,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -4177,27 +4094,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -4223,7 +4120,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L498-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L538-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPage(PDFObject):
     __slots__ = (  # RAM usage optimization
@@ -4295,27 +4192,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         previous_page_label: Optional[PDFPageLabel],
         page_label: Optional[PDFPageLabel],
     ) -&gt; None:
-        if (
-            previous_page_label
-            and page_label
-            and page_label.get_style() == previous_page_label.get_style()
-            and page_label.get_prefix() == previous_page_label.get_prefix()
-            and not page_label.st
-        ):
-            page_label.st = previous_page_label.get_start() + 1
-
-        if page_label:
-            if page_label.st is None or page_label.st == 0:
-                page_label.st = 1
-
-        if previous_page_label and not page_label:
-            page_label = PDFPageLabel(
-                previous_page_label.get_style(),
-                previous_page_label.get_prefix(),
-                previous_page_label.get_start() + 1,
-            )
-
-        self._page_label = page_label
+        self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)
 
     def get_page_label(self) -&gt; Optional[PDFPageLabel]:
         return self._page_label
@@ -4346,7 +4223,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L602-L605" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L622-L625" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def add_annotation(self, annotation: AnnotationDict | PDFAnnotation) -&gt; None:
     if self.annots is None:
@@ -4362,7 +4239,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L599-L600" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L619-L620" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def add_text_substitution(self, fragment: TotalPagesSubstitutionFragment) -&gt; None:
     self._text_substitution_fragments.append(fragment)</code></pre>
@@ -4370,14 +4247,14 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <div class="desc"></div>
 </dd>
 <dt id="fpdf.output.PDFPage.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFPage.dimensions"><code class="name flex">
 <span>def <span class="ident">dimensions</span></span>(<span>self) ‑> tuple[float, float]</span>
@@ -4386,7 +4263,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L553-L557" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L593-L597" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def dimensions(self) -&gt; tuple[float, float]:
     &#34;Return a pair (width, height) in the unit specified to FPDF constructor&#34;
@@ -4403,7 +4280,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L593-L594" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L613-L614" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_label(self) -&gt; str:
     return str(self.index()) if not self._page_label else str(self._page_label)</code></pre>
@@ -4417,7 +4294,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L590-L591" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L610-L611" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_page_label(self) -&gt; Optional[PDFPageLabel]:
     return self._page_label</code></pre>
@@ -4431,7 +4308,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L596-L597" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L616-L617" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_text_substitutions(self) -&gt; Sequence[TotalPagesSubstitutionFragment]:
     return self._text_substitution_fragments</code></pre>
@@ -4445,7 +4322,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L547-L548" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L587-L588" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def index(self) -&gt; int:
     return self._index</code></pre>
@@ -4453,7 +4330,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <div class="desc"></div>
 </dd>
 <dt id="fpdf.output.PDFPage.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -4469,7 +4346,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L559-L561" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L599-L601" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def set_dimensions(self, width_pt: float, height_pt: float) -&gt; None:
     &#34;Accepts a pair (width, height) in the unit specified to FPDF constructor&#34;
@@ -4484,7 +4361,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L550-L551" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L590-L591" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def set_index(self, i: int) -&gt; None:
     self._index = i</code></pre>
@@ -4498,34 +4375,14 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L563-L588" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L603-L608" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def set_page_label(
     self,
     previous_page_label: Optional[PDFPageLabel],
     page_label: Optional[PDFPageLabel],
 ) -&gt; None:
-    if (
-        previous_page_label
-        and page_label
-        and page_label.get_style() == previous_page_label.get_style()
-        and page_label.get_prefix() == previous_page_label.get_prefix()
-        and not page_label.st
-    ):
-        page_label.st = previous_page_label.get_start() + 1
-
-    if page_label:
-        if page_label.st is None or page_label.st == 0:
-            page_label.st = 1
-
-    if previous_page_label and not page_label:
-        page_label = PDFPageLabel(
-            previous_page_label.get_style(),
-            previous_page_label.get_prefix(),
-            previous_page_label.get_start() + 1,
-        )
-
-    self._page_label = page_label</code></pre>
+    self._page_label = PDFPageLabel.resolve(previous_page_label, page_label)</code></pre>
 </details>
 <div class="desc"></div>
 </dd>
@@ -4539,7 +4396,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L440-L495" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L451-L535" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPageLabel:
     &#34;&#34;&#34;
@@ -4579,11 +4436,9 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
             elif self._style == PageLabelStyle.LOWER_ROMAN:
                 ret += int2roman(self.st or 1).lower()
             elif self._style == PageLabelStyle.UPPER_LETTER:
-                start = (self.st or 1) - 1
-                ret += int_to_letters(start)
+                ret += _page_label_letters(self.st or 1)
             elif self._style == PageLabelStyle.LOWER_LETTER:
-                start = (self.st or 1) - 1
-                ret += int_to_letters(start).lower()
+                ret += _page_label_letters(self.st or 1).lower()
         return ret
 
     def serialize(self) -&gt; dict[str, Any]:
@@ -4596,9 +4451,72 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
         return self._prefix or &#34;&#34;
 
     def get_start(self) -&gt; int:
-        return self.st or 1</code></pre>
+        return self.st or 1
+
+    def is_continued_by(self, page_label: &#34;PDFPageLabel&#34;) -&gt; bool:
+        &#34;&#34;&#34;
+        Return True if `page_label` carries on the numbering of this label:
+        same style, same prefix, and no explicit start value of its own.
+        &#34;&#34;&#34;
+        has_same_style = page_label.get_style() == self.get_style()
+        has_same_prefix = page_label.get_prefix() == self.get_prefix()
+        has_explicit_start = bool(page_label.st)
+        return has_same_style and has_same_prefix and not has_explicit_start
+
+    def next_label(self) -&gt; &#34;PDFPageLabel&#34;:
+        &#34;Return a new label with the same style &amp; prefix, numbered one past this one.&#34;
+        return PDFPageLabel(self.get_style(), self.get_prefix(), self.get_start() + 1)
+
+    @staticmethod
+    def resolve(
+        previous_page_label: Optional[&#34;PDFPageLabel&#34;],
+        page_label: Optional[&#34;PDFPageLabel&#34;],
+    ) -&gt; Optional[&#34;PDFPageLabel&#34;]:
+        &#34;&#34;&#34;
+        Compute the label of a page, given the label of the previous page
+        and the label requested for this page (if any).
+        &#34;&#34;&#34;
+        if page_label is None:
+            return previous_page_label.next_label() if previous_page_label else None
+        if previous_page_label and previous_page_label.is_continued_by(page_label):
+            page_label.st = previous_page_label.get_start() + 1
+        if not page_label.st:
+            page_label.st = 1
+        return page_label</code></pre>
 </details>
 <div class="desc"><p>This will be displayed by some PDF readers to identify pages.</p></div>
+<h3>Static methods</h3>
+<dl>
+<dt id="fpdf.output.PDFPageLabel.resolve"><code class="name flex">
+<span>def <span class="ident">resolve</span></span>(<span>previous_page_label: <a title="fpdf.output.PDFPageLabel" href="#fpdf.output.PDFPageLabel">PDFPageLabel</a> | None,<br>page_label: <a title="fpdf.output.PDFPageLabel" href="#fpdf.output.PDFPageLabel">PDFPageLabel</a> | None) ‑> <a title="fpdf.output.PDFPageLabel" href="#fpdf.output.PDFPageLabel">PDFPageLabel</a> | None</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L520-L535" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">@staticmethod
+def resolve(
+    previous_page_label: Optional[&#34;PDFPageLabel&#34;],
+    page_label: Optional[&#34;PDFPageLabel&#34;],
+) -&gt; Optional[&#34;PDFPageLabel&#34;]:
+    &#34;&#34;&#34;
+    Compute the label of a page, given the label of the previous page
+    and the label requested for this page (if any).
+    &#34;&#34;&#34;
+    if page_label is None:
+        return previous_page_label.next_label() if previous_page_label else None
+    if previous_page_label and previous_page_label.is_continued_by(page_label):
+        page_label.st = previous_page_label.get_start() + 1
+    if not page_label.st:
+        page_label.st = 1
+    return page_label</code></pre>
+</details>
+<div class="desc"><p>Compute the label of a page, given the label of the previous page
+and the label requested for this page (if any).</p></div>
+</dd>
+</dl>
 <h3>Instance variables</h3>
 <dl>
 <dt id="fpdf.output.PDFPageLabel.p"><code class="name">prop <span class="ident">p</span> : <a title="fpdf.syntax.PDFString" href="syntax.html#fpdf.syntax.PDFString">PDFString</a> | None</code></dt>
@@ -4606,7 +4524,7 @@ This helps file-transfer tools treat the content as binary rather than text.</p>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L461-L463" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L472-L474" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def p(self) -&gt; Optional[PDFString]:
@@ -4619,7 +4537,7 @@ def p(self) -&gt; Optional[PDFString]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L457-L459" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L468-L470" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def s(self) -&gt; Optional[Name]:
@@ -4632,7 +4550,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L440-L495" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L451-L535" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPageLabel:
     &#34;&#34;&#34;
@@ -4672,11 +4590,9 @@ def s(self) -&gt; Optional[Name]:
             elif self._style == PageLabelStyle.LOWER_ROMAN:
                 ret += int2roman(self.st or 1).lower()
             elif self._style == PageLabelStyle.UPPER_LETTER:
-                start = (self.st or 1) - 1
-                ret += int_to_letters(start)
+                ret += _page_label_letters(self.st or 1)
             elif self._style == PageLabelStyle.LOWER_LETTER:
-                start = (self.st or 1) - 1
-                ret += int_to_letters(start).lower()
+                ret += _page_label_letters(self.st or 1).lower()
         return ret
 
     def serialize(self) -&gt; dict[str, Any]:
@@ -4689,7 +4605,38 @@ def s(self) -&gt; Optional[Name]:
         return self._prefix or &#34;&#34;
 
     def get_start(self) -&gt; int:
-        return self.st or 1</code></pre>
+        return self.st or 1
+
+    def is_continued_by(self, page_label: &#34;PDFPageLabel&#34;) -&gt; bool:
+        &#34;&#34;&#34;
+        Return True if `page_label` carries on the numbering of this label:
+        same style, same prefix, and no explicit start value of its own.
+        &#34;&#34;&#34;
+        has_same_style = page_label.get_style() == self.get_style()
+        has_same_prefix = page_label.get_prefix() == self.get_prefix()
+        has_explicit_start = bool(page_label.st)
+        return has_same_style and has_same_prefix and not has_explicit_start
+
+    def next_label(self) -&gt; &#34;PDFPageLabel&#34;:
+        &#34;Return a new label with the same style &amp; prefix, numbered one past this one.&#34;
+        return PDFPageLabel(self.get_style(), self.get_prefix(), self.get_start() + 1)
+
+    @staticmethod
+    def resolve(
+        previous_page_label: Optional[&#34;PDFPageLabel&#34;],
+        page_label: Optional[&#34;PDFPageLabel&#34;],
+    ) -&gt; Optional[&#34;PDFPageLabel&#34;]:
+        &#34;&#34;&#34;
+        Compute the label of a page, given the label of the previous page
+        and the label requested for this page (if any).
+        &#34;&#34;&#34;
+        if page_label is None:
+            return previous_page_label.next_label() if previous_page_label else None
+        if previous_page_label and previous_page_label.is_continued_by(page_label):
+            page_label.st = previous_page_label.get_start() + 1
+        if not page_label.st:
+            page_label.st = 1
+        return page_label</code></pre>
 </details>
 <div class="desc"></div>
 </dd>
@@ -4703,7 +4650,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L491-L492" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L500-L501" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_prefix(self) -&gt; str:
     return self._prefix or &#34;&#34;</code></pre>
@@ -4717,7 +4664,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L494-L495" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L503-L504" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_start(self) -&gt; int:
     return self.st or 1</code></pre>
@@ -4731,12 +4678,49 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L488-L489" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L497-L498" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_style(self) -&gt; Optional[PageLabelStyle]:
     return self._style</code></pre>
 </details>
 <div class="desc"></div>
+</dd>
+<dt id="fpdf.output.PDFPageLabel.is_continued_by"><code class="name flex">
+<span>def <span class="ident">is_continued_by</span></span>(<span>self,<br>page_label: <a title="fpdf.output.PDFPageLabel" href="#fpdf.output.PDFPageLabel">PDFPageLabel</a>) ‑> bool</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L506-L514" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">def is_continued_by(self, page_label: &#34;PDFPageLabel&#34;) -&gt; bool:
+    &#34;&#34;&#34;
+    Return True if `page_label` carries on the numbering of this label:
+    same style, same prefix, and no explicit start value of its own.
+    &#34;&#34;&#34;
+    has_same_style = page_label.get_style() == self.get_style()
+    has_same_prefix = page_label.get_prefix() == self.get_prefix()
+    has_explicit_start = bool(page_label.st)
+    return has_same_style and has_same_prefix and not has_explicit_start</code></pre>
+</details>
+<div class="desc"><p>Return True if <code>page_label</code> carries on the numbering of this label:
+same style, same prefix, and no explicit start value of its own.</p></div>
+</dd>
+<dt id="fpdf.output.PDFPageLabel.next_label"><code class="name flex">
+<span>def <span class="ident">next_label</span></span>(<span>self) ‑> <a title="fpdf.output.PDFPageLabel" href="#fpdf.output.PDFPageLabel">PDFPageLabel</a></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L516-L518" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">def next_label(self) -&gt; &#34;PDFPageLabel&#34;:
+    &#34;Return a new label with the same style &amp; prefix, numbered one past this one.&#34;
+    return PDFPageLabel(self.get_style(), self.get_prefix(), self.get_start() + 1)</code></pre>
+</details>
+<div class="desc"><p>Return a new label with the same style &amp; prefix, numbered one past this one.</p></div>
 </dd>
 <dt id="fpdf.output.PDFPageLabel.serialize"><code class="name flex">
 <span>def <span class="ident">serialize</span></span>(<span>self) ‑> dict[str, typing.Any]</span>
@@ -4745,7 +4729,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L485-L486" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L494-L495" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(self) -&gt; dict[str, Any]:
     return build_obj_dict({key: getattr(self, key) for key in dir(self)})</code></pre>
@@ -4762,7 +4746,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L608-L616" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L628-L636" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFPagesRoot(PDFObject):
     def __init__(self, count: int, media_box: str) -&gt; None:
@@ -4782,17 +4766,17 @@ def s(self) -&gt; Optional[Name]:
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFPagesRoot.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFPagesRoot.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -4805,13 +4789,13 @@ def s(self) -&gt; Optional[Name]:
 </dd>
 <dt id="fpdf.output.PDFResources"><code class="flex name class">
 <span>class <span class="ident">PDFResources</span></span>
-<span>(</span><span>proc_set: str | None,<br>font: str | None,<br>x_object: str | None,<br>ext_g_state: str | None,<br>shading: str | None,<br>pattern: str | None,<br>properties: str | None = None)</span>
+<span>(</span><span>proc_set: str | None,<br>font: str | None,<br>x_object: str | None,<br>ext_g_state: str | None,<br>shading: str | None,<br>pattern: str | None,<br>properties: str | None = None,<br>color_space: str | None = None)</span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L315-L333" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L316-L336" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFResources(PDFObject):
     def __init__(
@@ -4823,6 +4807,7 @@ def s(self) -&gt; Optional[Name]:
         shading: Optional[str],
         pattern: Optional[str],
         properties: Optional[str] = None,
+        color_space: Optional[str] = None,
     ) -&gt; None:
         super().__init__()
         self.proc_set = proc_set
@@ -4831,7 +4816,8 @@ def s(self) -&gt; Optional[Name]:
         self.ext_g_state = ext_g_state
         self.shading = shading
         self.pattern = pattern
-        self.properties = properties</code></pre>
+        self.properties = properties
+        self.color_space = color_space</code></pre>
 </details>
 <div class="desc"></div>
 <h3>Ancestors</h3>
@@ -4841,17 +4827,17 @@ def s(self) -&gt; Optional[Name]:
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFResources.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFResources.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -4870,7 +4856,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L150-L239" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L151-L240" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFType3Font(PDFObject):
     def __init__(self, font3: &#34;Type3Font&#34;) -&gt; None:
@@ -4975,7 +4961,7 @@ def s(self) -&gt; Optional[Name]:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L169-L173" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L170-L174" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def char_procs(self) -&gt; str:
@@ -4990,7 +4976,7 @@ def char_procs(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L175-L182" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L176-L183" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def encoding(self) -&gt; str:
@@ -5008,7 +4994,7 @@ def encoding(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L184-L199" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L185-L200" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@property
 def widths(self) -&gt; str:
@@ -5033,14 +5019,14 @@ def widths(self) -&gt; str:
 <h3>Methods</h3>
 <dl>
 <dt id="fpdf.output.PDFType3Font.content_stream"><code class="name flex">
-<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes</span>
+<span>def <span class="ident">content_stream</span></span>(<span>self) ‑> bytes | None</span>
 </code></dt>
 <dd>
 <p class="inheritance">
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFObject" href="syntax.html#fpdf.syntax.PDFObject">PDFObject</a></code>.<code><a title="fpdf.syntax.PDFObject.content_stream" href="syntax.html#fpdf.syntax.PDFObject.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFType3Font.differences_table"><code class="name flex">
 <span>def <span class="ident">differences_table</span></span>(<span>self) ‑> str</span>
@@ -5049,7 +5035,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L231-L239" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L232-L240" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def differences_table(self) -&gt; str:
     sorted_glyphs = sorted(self._font3.glyphs, key=lambda glyph: glyph.unicode)
@@ -5070,7 +5056,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L201-L229" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L202-L230" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def generate_resources(
     self,
@@ -5105,7 +5091,7 @@ def widths(self) -&gt; str:
 <div class="desc"></div>
 </dd>
 <dt id="fpdf.output.PDFType3Font.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -5124,7 +5110,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5183,7 +5169,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5236,7 +5222,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5289,7 +5275,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5342,7 +5328,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5395,7 +5381,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5448,7 +5434,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5501,7 +5487,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5554,7 +5540,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5607,7 +5593,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5660,7 +5646,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5713,7 +5699,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5766,7 +5752,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L366-L408" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L369-L411" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXObject(PDFContentStream):
     __slots__ = (  # RAM usage optimization
@@ -5825,10 +5811,10 @@ def widths(self) -&gt; str:
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFContentStream" href="syntax.html#fpdf.syntax.PDFContentStream">PDFContentStream</a></code>.<code><a title="fpdf.syntax.PDFContentStream.content_stream" href="syntax.html#fpdf.syntax.PDFContentStream.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFXObject.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -5847,7 +5833,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L359-L363" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L362-L366" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXmpMetadata(PDFContentStream):
     def __init__(self, contents: str) -&gt; None:
@@ -5871,10 +5857,10 @@ def widths(self) -&gt; str:
 <em>Inherited from:</em>
 <code><a title="fpdf.syntax.PDFContentStream" href="syntax.html#fpdf.syntax.PDFContentStream">PDFContentStream</a></code>.<code><a title="fpdf.syntax.PDFContentStream.content_stream" href="syntax.html#fpdf.syntax.PDFContentStream.content_stream">content_stream</a></code>
 </p>
-<div class="desc inherited"><p>Subclasses can override this method to indicate the presence of a content stream</p></div>
+<div class="desc inherited"><p>Return None for no stream; subclasses may return bytes, including an empty stream.</p></div>
 </dd>
 <dt id="fpdf.output.PDFXmpMetadata.serialize"><code class="name flex">
-<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: Dict[str, object] | None = None) ‑> str</span>
+<span>def <span class="ident">serialize</span></span>(<span>self, obj_dict: dict[str, object] | None = None) ‑> str</span>
 </code></dt>
 <dd>
 <p class="inheritance">
@@ -5893,7 +5879,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L633-L678" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L653-L698" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class PDFXrefAndTrailer(ContentWithoutID):
     &#34;Cross-reference table &amp; file trailer&#34;
@@ -5957,7 +5943,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L644-L678" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L664-L698" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def serialize(
     self, _security_handler: Optional[&#34;StandardSecurityHandler&#34;] = None
@@ -6006,7 +5992,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L756-L1007" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L811-L1052" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class ResourceCatalog:
     &#34;Manage the indexing of resources and association to the pages they are used&#34;
@@ -6024,6 +6010,9 @@ def widths(self) -&gt; str:
         self.resources_per_page: dict[
             tuple[int, PDFResourceType], set[ResourceTypes]
         ] = defaultdict(set)
+        self.drawing_pattern_matrix = Transform.identity()
+        self.uncolored_pattern = False
+        self.pattern_color_spaces: dict[str, str] = {}
         self.graphics_styles: dict[str, Name] = OrderedDict()
         self.soft_mask_xobjects: list[PDFContentStream] = []
         self.form_xobjects: list[tuple[int, PDFContentStream]] = []
@@ -6126,6 +6115,10 @@ def widths(self) -&gt; str:
         &#34;&#34;&#34;Parse a content stream and return discovered resources&#34;&#34;&#34;
         found: set[tuple[PDFResourceType, str]] = set()
 
+        for name in self.pattern_color_spaces:
+            if re.search(rf&#34;/{name}\s+(?:cs|CS)\b&#34;, rendered):
+                found.add((PDFResourceType.COLOR_SPACE, name))
+
         for m in self.GS_REGEX.finditer(rendered):
             found.add((PDFResourceType.EXT_G_STATE, m.group(1)))
 
@@ -6185,6 +6178,40 @@ def widths(self) -&gt; str:
             return &#34;Sh&#34;
         raise ValueError(f&#34;No prefix for resource type {resource_type}&#34;)
 
+    def resolve_font_family(self, font_family: str, font_style: str = &#34;&#34;) -&gt; str:
+        &#34;&#34;&#34;
+        Resolve a family+style to the family of a concrete font, without adding it
+        to the font registry.
+        Behavior:
+          - `font_family` may be a comma-separated list: the first available is used
+          - Exact match (family.lower() + style.upper()) in registry: return family
+          - If `family` names a core font: return it
+          - If `family` is an alias/generic: return the core font it translates to
+          - Otherwise: raise KeyError
+        &#34;&#34;&#34;
+        if not font_family:
+            raise KeyError(&#34;Empty font family&#34;)
+
+        style = &#34;&#34;.join(sorted(font_style.upper()))
+
+        for candidate in font_family.strip().strip(&#34;&#39;\&#34;&#34;).split(&#34;,&#34;):
+            family = candidate.strip().strip(&#34;&#39;\&#34;&#34;).lower()
+
+            # 1) Exact match
+            if f&#34;{family}{style}&#34; in self.font_registry:
+                return family
+
+            # 2) Core-family direct hit?
+            if family in CORE_FONTS:
+                return family
+
+            # 3) Alias / generic mapping to core font
+            if family in FONT_FAMILY_ALIASES:
+                return FONT_FAMILY_ALIASES[family]
+
+        # 4) Fail: do not return anything
+        raise KeyError(f&#34;No suitable font for family={font_family!r}, style={style!r}&#34;)
+
     def get_font_from_family(
         self, font_family: str, font_style: str = &#34;&#34;
     ) -&gt; CoreFont | TTFFont:
@@ -6199,67 +6226,16 @@ def widths(self) -&gt; str:
         Notes:
           - For Symbol/ZapfDingbats, style is forced to &#34;&#34; (they don&#39;t support B/I).
         &#34;&#34;&#34;
-        if not font_family:
-            raise KeyError(&#34;Empty font family&#34;)
-
+        family = self.resolve_font_family(font_family, font_style)
         style = &#34;&#34;.join(sorted(font_style.upper()))
-
-        alias = {
-            # sans
-            &#34;sans-serif&#34;: &#34;helvetica&#34;,
-            &#34;sans serif&#34;: &#34;helvetica&#34;,
-            &#34;arial&#34;: &#34;helvetica&#34;,
-            &#34;verdana&#34;: &#34;helvetica&#34;,
-            &#34;tahoma&#34;: &#34;helvetica&#34;,
-            &#34;segoe ui&#34;: &#34;helvetica&#34;,
-            # serif
-            &#34;serif&#34;: &#34;times&#34;,
-            &#34;times&#34;: &#34;times&#34;,
-            &#34;times new roman&#34;: &#34;times&#34;,
-            &#34;georgia&#34;: &#34;times&#34;,
-            &#34;cambria&#34;: &#34;times&#34;,
-            &#34;garamond&#34;: &#34;times&#34;,
-            # mono
-            &#34;monospace&#34;: &#34;courier&#34;,
-            &#34;courier&#34;: &#34;courier&#34;,
-            &#34;courier new&#34;: &#34;courier&#34;,
-            &#34;consolas&#34;: &#34;courier&#34;,
-            &#34;monaco&#34;: &#34;courier&#34;,
-            # symbol
-            &#34;symbol&#34;: &#34;symbol&#34;,
-            &#34;zapfdingbats&#34;: &#34;zapfdingbats&#34;,
-            &#34;zapf dingbats&#34;: &#34;zapfdingbats&#34;,
-        }
-
-        for candidate in font_family.strip().strip(&#34;&#39;\&#34;&#34;).split(&#34;,&#34;):
-            family = candidate.strip().strip(&#34;&#39;\&#34;&#34;).lower()
-
-            # 1) Exact match
-            fontkey = f&#34;{family}{style}&#34;
-            if fontkey in self.font_registry:
-                return self.font_registry[fontkey]
-
-            # 2) Core-family direct hit?
-            if family in CORE_FONTS:
-                core_style = &#34;&#34; if family in {&#34;symbol&#34;, &#34;zapfdingbats&#34;} else style
-                key = f&#34;{family}{core_style}&#34;
-                if key not in self.font_registry:
-                    i = len(self.font_registry) + 1
-                    self.font_registry[key] = CoreFont(i, key, core_style)
-                return self.font_registry[key]
-
-            # 3) Alias / generic mapping to core font
-            mapped = alias.get(family)
-            if mapped:
-                core_style = &#34;&#34; if mapped in {&#34;symbol&#34;, &#34;zapfdingbats&#34;} else style
-                key = f&#34;{mapped}{core_style}&#34;
-                if key not in self.font_registry:
-                    i = len(self.font_registry) + 1
-                    self.font_registry[key] = CoreFont(i, key, core_style)
-                return self.font_registry[key]
-
-        # 4) Fail: do not return anything
-        raise KeyError(f&#34;No suitable font for family={font_family!r}, style={style!r}&#34;)</code></pre>
+        if f&#34;{family}{style}&#34; in self.font_registry:
+            return self.font_registry[f&#34;{family}{style}&#34;]
+        core_style = &#34;&#34; if family in {&#34;symbol&#34;, &#34;zapfdingbats&#34;} else style
+        key = f&#34;{family}{core_style}&#34;
+        if key not in self.font_registry:
+            i = len(self.font_registry) + 1
+            self.font_registry[key] = CoreFont(i, key, core_style)
+        return self.font_registry[key]</code></pre>
 </details>
 <div class="desc"><p>Manage the indexing of resources and association to the pages they are used</p></div>
 <h3>Class variables</h3>
@@ -6294,7 +6270,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L784-L812" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L842-L870" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def add(
     self,
@@ -6335,7 +6311,7 @@ def widths(self) -&gt; str:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L833-L852" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L891-L910" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def add_optional_content_group(
     self, on_view: bool, on_print: bool, label: str, page_number: int
@@ -6369,7 +6345,7 @@ Returns the resource name (e.g. "OC1") to reference in a /OC marked sequence.</p
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L933-L1007" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L1029-L1052" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_font_from_family(
     self, font_family: str, font_style: str = &#34;&#34;
@@ -6385,67 +6361,16 @@ Returns the resource name (e.g. "OC1") to reference in a /OC marked sequence.</p
     Notes:
       - For Symbol/ZapfDingbats, style is forced to &#34;&#34; (they don&#39;t support B/I).
     &#34;&#34;&#34;
-    if not font_family:
-        raise KeyError(&#34;Empty font family&#34;)
-
+    family = self.resolve_font_family(font_family, font_style)
     style = &#34;&#34;.join(sorted(font_style.upper()))
-
-    alias = {
-        # sans
-        &#34;sans-serif&#34;: &#34;helvetica&#34;,
-        &#34;sans serif&#34;: &#34;helvetica&#34;,
-        &#34;arial&#34;: &#34;helvetica&#34;,
-        &#34;verdana&#34;: &#34;helvetica&#34;,
-        &#34;tahoma&#34;: &#34;helvetica&#34;,
-        &#34;segoe ui&#34;: &#34;helvetica&#34;,
-        # serif
-        &#34;serif&#34;: &#34;times&#34;,
-        &#34;times&#34;: &#34;times&#34;,
-        &#34;times new roman&#34;: &#34;times&#34;,
-        &#34;georgia&#34;: &#34;times&#34;,
-        &#34;cambria&#34;: &#34;times&#34;,
-        &#34;garamond&#34;: &#34;times&#34;,
-        # mono
-        &#34;monospace&#34;: &#34;courier&#34;,
-        &#34;courier&#34;: &#34;courier&#34;,
-        &#34;courier new&#34;: &#34;courier&#34;,
-        &#34;consolas&#34;: &#34;courier&#34;,
-        &#34;monaco&#34;: &#34;courier&#34;,
-        # symbol
-        &#34;symbol&#34;: &#34;symbol&#34;,
-        &#34;zapfdingbats&#34;: &#34;zapfdingbats&#34;,
-        &#34;zapf dingbats&#34;: &#34;zapfdingbats&#34;,
-    }
-
-    for candidate in font_family.strip().strip(&#34;&#39;\&#34;&#34;).split(&#34;,&#34;):
-        family = candidate.strip().strip(&#34;&#39;\&#34;&#34;).lower()
-
-        # 1) Exact match
-        fontkey = f&#34;{family}{style}&#34;
-        if fontkey in self.font_registry:
-            return self.font_registry[fontkey]
-
-        # 2) Core-family direct hit?
-        if family in CORE_FONTS:
-            core_style = &#34;&#34; if family in {&#34;symbol&#34;, &#34;zapfdingbats&#34;} else style
-            key = f&#34;{family}{core_style}&#34;
-            if key not in self.font_registry:
-                i = len(self.font_registry) + 1
-                self.font_registry[key] = CoreFont(i, key, core_style)
-            return self.font_registry[key]
-
-        # 3) Alias / generic mapping to core font
-        mapped = alias.get(family)
-        if mapped:
-            core_style = &#34;&#34; if mapped in {&#34;symbol&#34;, &#34;zapfdingbats&#34;} else style
-            key = f&#34;{mapped}{core_style}&#34;
-            if key not in self.font_registry:
-                i = len(self.font_registry) + 1
-                self.font_registry[key] = CoreFont(i, key, core_style)
-            return self.font_registry[key]
-
-    # 4) Fail: do not return anything
-    raise KeyError(f&#34;No suitable font for family={font_family!r}, style={style!r}&#34;)</code></pre>
+    if f&#34;{family}{style}&#34; in self.font_registry:
+        return self.font_registry[f&#34;{family}{style}&#34;]
+    core_style = &#34;&#34; if family in {&#34;symbol&#34;, &#34;zapfdingbats&#34;} else style
+    key = f&#34;{family}{core_style}&#34;
+    if key not in self.font_registry:
+        i = len(self.font_registry) + 1
+        self.font_registry[key] = CoreFont(i, key, core_style)
+    return self.font_registry[key]</code></pre>
 </details>
 <div class="desc"><p>Resolve a family+style to a concrete font instance from the font registry.</p>
 <p>Behavior
@@ -6465,7 +6390,7 @@ Returns the resource name (e.g. "OC1") to reference in a /OC marked sequence.</p
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L906-L909" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L968-L971" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_items(
     self, resource_type: PDFResourceType
@@ -6481,7 +6406,7 @@ Returns the resource name (e.g. "OC1") to reference in a /OC marked sequence.</p
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L911-L914" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L973-L976" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_resources_per_page(
     self, page_number: int, resource_type: PDFResourceType
@@ -6497,7 +6422,7 @@ Returns the resource name (e.g. "OC1") to reference in a /OC marked sequence.</p
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L916-L921" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L978-L983" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_used_resources(self, resource_type: PDFResourceType) -&gt; set[ResourceTypes]:
     unique: set[ResourceTypes] = set()
@@ -6515,7 +6440,7 @@ Returns the resource name (e.g. "OC1") to reference in a /OC marked sequence.</p
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L891-L904" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L953-L966" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def index_stream_resources(self, rendered: str, page_number: int) -&gt; None:
     &#34;&#34;&#34;
@@ -6544,7 +6469,7 @@ Currently indexes:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L862-L868" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L920-L926" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def register_blend_form(self, blend_group: &#34;BlendGroup&#34;) -&gt; int:
     &#34;&#34;&#34;Register a blend group Form XObject and return its resource index.&#34;&#34;&#34;
@@ -6563,7 +6488,7 @@ Currently indexes:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L814-L831" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L872-L889" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def register_graphics_style(self, style: &#34;GraphicsStyle&#34;) -&gt; Optional[Name]:
     &#34;&#34;&#34;
@@ -6595,7 +6520,7 @@ The method that adds image to the page will call the add method for the page ass
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L854-L860" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L912-L918" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def register_soft_mask(self, soft_mask: PaintSoftMask | ImageSoftMask) -&gt; int:
     &#34;&#34;&#34;Register a soft mask xobject and return its object id&#34;&#34;&#34;
@@ -6607,6 +6532,59 @@ The method that adds image to the page will call the add method for the page ass
 </details>
 <div class="desc"><p>Register a soft mask xobject and return its object id</p></div>
 </dd>
+<dt id="fpdf.output.ResourceCatalog.resolve_font_family"><code class="name flex">
+<span>def <span class="ident">resolve_font_family</span></span>(<span>self, font_family: str, font_style: str = '') ‑> str</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L995-L1027" class="git-link" target="_blank">Browse git</a>
+</summary>
+<pre><code class="python">def resolve_font_family(self, font_family: str, font_style: str = &#34;&#34;) -&gt; str:
+    &#34;&#34;&#34;
+    Resolve a family+style to the family of a concrete font, without adding it
+    to the font registry.
+    Behavior:
+      - `font_family` may be a comma-separated list: the first available is used
+      - Exact match (family.lower() + style.upper()) in registry: return family
+      - If `family` names a core font: return it
+      - If `family` is an alias/generic: return the core font it translates to
+      - Otherwise: raise KeyError
+    &#34;&#34;&#34;
+    if not font_family:
+        raise KeyError(&#34;Empty font family&#34;)
+
+    style = &#34;&#34;.join(sorted(font_style.upper()))
+
+    for candidate in font_family.strip().strip(&#34;&#39;\&#34;&#34;).split(&#34;,&#34;):
+        family = candidate.strip().strip(&#34;&#39;\&#34;&#34;).lower()
+
+        # 1) Exact match
+        if f&#34;{family}{style}&#34; in self.font_registry:
+            return family
+
+        # 2) Core-family direct hit?
+        if family in CORE_FONTS:
+            return family
+
+        # 3) Alias / generic mapping to core font
+        if family in FONT_FAMILY_ALIASES:
+            return FONT_FAMILY_ALIASES[family]
+
+    # 4) Fail: do not return anything
+    raise KeyError(f&#34;No suitable font for family={font_family!r}, style={style!r}&#34;)</code></pre>
+</details>
+<div class="desc"><p>Resolve a family+style to the family of a concrete font, without adding it
+to the font registry.</p>
+<p>Behavior
+-----=
+- <code>font_family</code> may be a comma-separated list: the first available is used
+- Exact match (family.lower() + style.upper()) in registry: return family
+- If <code>family</code> names a core font: return it
+- If <code>family</code> is an alias/generic: return the core font it translates to
+- Otherwise: raise KeyError</p></div>
+</dd>
 <dt id="fpdf.output.ResourceCatalog.scan_stream"><code class="name flex">
 <span>def <span class="ident">scan_stream</span></span>(<span>self, rendered: str) ‑> set[tuple[<a title="fpdf.enums.PDFResourceType" href="enums.html#fpdf.enums.PDFResourceType">PDFResourceType</a>, str]]</span>
 </code></dt>
@@ -6614,11 +6592,15 @@ The method that adds image to the page will call the add method for the page ass
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/output.py#L870-L889" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/output.py#L928-L951" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def scan_stream(self, rendered: str) -&gt; set[tuple[PDFResourceType, str]]:
     &#34;&#34;&#34;Parse a content stream and return discovered resources&#34;&#34;&#34;
     found: set[tuple[PDFResourceType, str]] = set()
+
+    for name in self.pattern_color_spaces:
+        if re.search(rf&#34;/{name}\s+(?:cs|CS)\b&#34;, rendered):
+            found.add((PDFResourceType.COLOR_SPACE, name))
 
     for m in self.GS_REGEX.finditer(rendered):
         found.add((PDFResourceType.EXT_G_STATE, m.group(1)))
@@ -6793,7 +6775,10 @@ The method that adds image to the page will call the add method for the page ass
 <li><code><a title="fpdf.output.PDFPageLabel.get_prefix" href="#fpdf.output.PDFPageLabel.get_prefix">get_prefix</a></code></li>
 <li><code><a title="fpdf.output.PDFPageLabel.get_start" href="#fpdf.output.PDFPageLabel.get_start">get_start</a></code></li>
 <li><code><a title="fpdf.output.PDFPageLabel.get_style" href="#fpdf.output.PDFPageLabel.get_style">get_style</a></code></li>
+<li><code><a title="fpdf.output.PDFPageLabel.is_continued_by" href="#fpdf.output.PDFPageLabel.is_continued_by">is_continued_by</a></code></li>
+<li><code><a title="fpdf.output.PDFPageLabel.next_label" href="#fpdf.output.PDFPageLabel.next_label">next_label</a></code></li>
 <li><code><a title="fpdf.output.PDFPageLabel.p" href="#fpdf.output.PDFPageLabel.p">p</a></code></li>
+<li><code><a title="fpdf.output.PDFPageLabel.resolve" href="#fpdf.output.PDFPageLabel.resolve">resolve</a></code></li>
 <li><code><a title="fpdf.output.PDFPageLabel.s" href="#fpdf.output.PDFPageLabel.s">s</a></code></li>
 <li><code><a title="fpdf.output.PDFPageLabel.serialize" href="#fpdf.output.PDFPageLabel.serialize">serialize</a></code></li>
 <li><code><a title="fpdf.output.PDFPageLabel.st" href="#fpdf.output.PDFPageLabel.st">st</a></code></li>
@@ -6875,6 +6860,7 @@ The method that adds image to the page will call the add method for the page ass
 <li><code><a title="fpdf.output.ResourceCatalog.register_blend_form" href="#fpdf.output.ResourceCatalog.register_blend_form">register_blend_form</a></code></li>
 <li><code><a title="fpdf.output.ResourceCatalog.register_graphics_style" href="#fpdf.output.ResourceCatalog.register_graphics_style">register_graphics_style</a></code></li>
 <li><code><a title="fpdf.output.ResourceCatalog.register_soft_mask" href="#fpdf.output.ResourceCatalog.register_soft_mask">register_soft_mask</a></code></li>
+<li><code><a title="fpdf.output.ResourceCatalog.resolve_font_family" href="#fpdf.output.ResourceCatalog.resolve_font_family">resolve_font_family</a></code></li>
 <li><code><a title="fpdf.output.ResourceCatalog.scan_stream" href="#fpdf.output.ResourceCatalog.scan_stream">scan_stream</a></code></li>
 </ul>
 </li>

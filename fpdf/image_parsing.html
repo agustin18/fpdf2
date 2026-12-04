@@ -51,7 +51,7 @@ el.replaceWith(d);
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L849-L876" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L895-L922" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def ccitt_payload_location_from_pil(img: &#34;PILImage&#34;) -&gt; tuple[int, int]:
     &#34;&#34;&#34;
@@ -91,7 +91,7 @@ el.replaceWith(d);
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L1039-L1049" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L1085-L1095" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def clear_table() -&gt; tuple[dict[bytes, int], int, int, int]:
     &#34;&#34;&#34;
@@ -108,17 +108,17 @@ el.replaceWith(d);
 <div class="desc"><p>Reset the encoding table and coding state to initial conditions.</p></div>
 </dd>
 <dt id="fpdf.image_parsing.get_img_info"><code class="name flex">
-<span>def <span class="ident">get_img_info</span></span>(<span>filename: str | <class 'BinaryIO'> | pathlib.Path,<br>img: str | bytes | <class 'BinaryIO'> | PILImage | pathlib.Path | None = None,<br>image_filter: Literal['AUTO', 'FlateDecode', 'DCTDecode', 'JPXDecode', 'LZWDecode', 'CCITTFaxDecode'] = 'AUTO',<br>dims: tuple[float, float] | None = None,<br>resource_access_policy: <a title="fpdf.enums.ResourceAccessPolicy" href="enums.html#fpdf.enums.ResourceAccessPolicy">ResourceAccessPolicy</a> = ResourceAccessPolicy.DEFAULT) ‑> <a title="fpdf.image_datastructures.RasterImageInfo" href="image_datastructures.html#fpdf.image_datastructures.RasterImageInfo">RasterImageInfo</a></span>
+<span>def <span class="ident">get_img_info</span></span>(<span>filename: str | <class 'BinaryIO'> | pathlib.Path,<br>img: PILImage | bytes | BinaryIO | Path | str | None = None,<br>image_filter: Literal['AUTO', 'FlateDecode', 'DCTDecode', 'JPXDecode', 'LZWDecode', 'CCITTFaxDecode'] = 'AUTO',<br>dims: tuple[float, float] | None = None,<br>resource_access_policy: <a title="fpdf.enums.ResourceAccessPolicy" href="enums.html#fpdf.enums.ResourceAccessPolicy">ResourceAccessPolicy</a> = ResourceAccessPolicy.DEFAULT) ‑> <a title="fpdf.image_datastructures.RasterImageInfo" href="image_datastructures.html#fpdf.image_datastructures.RasterImageInfo">RasterImageInfo</a></span>
 </code></dt>
 <dd>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L587-L821" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L620-L867" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_img_info(
-    filename: Union[str, BinaryIO, Path],
-    img: Union[&#34;PILImage&#34;, bytes, BinaryIO, Path, str, None] = None,
+    filename: str | BinaryIO | Path,
+    img: &#34;PILImage | bytes | BinaryIO | Path | str | None&#34; = None,
     image_filter: ImageFilter = &#34;AUTO&#34;,
     dims: Optional[tuple[float, float]] = None,
     resource_access_policy: ResourceAccessPolicy = ResourceAccessPolicy.DEFAULT,
@@ -142,7 +142,6 @@ el.replaceWith(d);
         img_raw_data = load_image(
             filename, resource_access_policy=resource_access_policy
         )
-        img = Image.open(img_raw_data)
         is_pil_img = False
     elif not _is_pil_image(img):
         keep_bytes_io_open = isinstance(img, BytesIO)
@@ -150,12 +149,26 @@ el.replaceWith(d);
             img_raw_data = BytesIO(img)
         else:
             img_raw_data = img  # type: ignore[assignment]
-        assert img_raw_data is not None
-        img = Image.open(img_raw_data)
         is_pil_img = False
+    if not is_pil_img:
+        assert img_raw_data is not None
+        # Pillow&#39;s EPS decoder can launch Ghostscript. Preserve other registered
+        # decoders and leave Pillow&#39;s global registry intact.
+        Image.init()
+        formats = [format_id for format_id in Image.ID if format_id != &#34;EPS&#34;]
+        img = Image.open(img_raw_data, formats=formats)
     assert _is_pil_image(img)
+    _reject_eps_image(img)
+    # Pillow opens 16-bit grayscale PNG files in mode &#34;I;16&#34;, or &#34;I&#34; before 10.3.0
+    is_16_bit_grayscale = img.mode in (&#34;I;16&#34;, &#34;I;16B&#34;, &#34;I;16L&#34;) or (
+        img.mode == &#34;I&#34; and img.format == &#34;PNG&#34;
+    )
 
     img_altered = False
+    # Before resizing, so that the tRNS color key is compared with the original values
+    if is_16_bit_grayscale:
+        img = _from_16_bit_grayscale(img)
+        img_altered = True
     if dims:
         img = img.resize(dims, resample=RESAMPLE)  # type: ignore[arg-type]
         img_altered = True
@@ -370,7 +383,7 @@ el.replaceWith(d);
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L560-L584" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L569-L593" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def get_svg_info(
     filename: str,
@@ -407,7 +420,7 @@ el.replaceWith(d);
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L541-L557" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L550-L566" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@no_type_check
 def is_iccp_valid(iccp: bytes, filename: str | Path) -&gt; bool:
@@ -436,7 +449,7 @@ def is_iccp_valid(iccp: bytes, filename: str | Path) -&gt; bool:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L493-L528" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L495-L530" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def load_image(
     filename: str | Path | BinaryIO,
@@ -470,7 +483,7 @@ def is_iccp_valid(iccp: bytes, filename: str | Path) -&gt; bool:
         ) as url_file:  # nosec B310
             return BytesIO(url_file.read())
     elif filename.startswith(&#34;data:&#34;):
-        return _decode_base64_image(filename)
+        return _decode_data_uri(filename)
     _validate_resource_access(filename, resource_access_policy)
     with open(filename, &#34;rb&#34;) as local_file:
         return BytesIO(local_file.read())</code></pre>
@@ -486,7 +499,7 @@ It always return a BytesIO buffer.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L996-L1036" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L1042-L1082" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def pack_codes_into_bytes(codes: Iterable[int]) -&gt; bytes:
     &#34;&#34;&#34;
@@ -540,7 +553,7 @@ The bit-width starts at 9 bits and expands as needed.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L352-L478" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L361-L479" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def preload_image(
     image_cache: ImageCache,
@@ -548,11 +561,7 @@ The bit-width starts at 9 bits and expands as needed.</p></div>
     dims: Optional[tuple[float, float]] = None,
     resource_access_policy: ResourceAccessPolicy = ResourceAccessPolicy.DEFAULT,
     svg_limits: Optional[SVGLimits] = None,
-) -&gt; tuple[
-    str,
-    Union[SVGObject, &#34;PILImage&#34;, bytes, BinaryIO, Path, None],
-    RasterImageInfo | VectorImageInfo,
-]:
+) -&gt; &#34;tuple[str, SVGObject | PILImage | bytes | BinaryIO | Path | None, RasterImageInfo | VectorImageInfo]&#34;:
     &#34;&#34;&#34;
     Read an image and load it into memory.
 
@@ -571,22 +580,17 @@ The bit-width starts at 9 bits and expands as needed.</p></div>
     Returns: A tuple, consisting of 3 values: the name, the image data,
         and an instance of a subclass of `ImageInfo`.
     &#34;&#34;&#34;
+    _validate_resource_access(name, resource_access_policy)
     if isinstance(name, Path):
-        if ResourceAccessPolicy.LOCAL_FILES not in resource_access_policy:
-            raise FPDFResourceAccessError(
-                &#34;Local file access is disabled by resource_access_policy: &#34; f&#34;{name!r}&#34;
-            )
         name = str(name)
         if not name.endswith(&#34;.svg&#34;):
             info = image_cache.images.get(name)
             if info is not None:
                 info[&#34;usages&#34;] = info[&#34;usages&#34;] + 1  # type: ignore[operator]
                 return name, None, info
-    else:
-        _validate_resource_access(name, resource_access_policy)
 
     # Identify and load SVG data:
-    if isinstance(name, str) and name.endswith(&#34;.svg&#34;):
+    if isinstance(name, str) and (name.endswith(&#34;.svg&#34;) or _is_svg_data_uri(name)):
         try:
             return get_svg_info(
                 name,
@@ -619,11 +623,12 @@ The bit-width starts at 9 bits and expands as needed.</p></div>
         )
 
     # Load raster data.
-    img: Union[&#34;PILImage&#34;, bytes, BinaryIO, Path, None]
+    img: &#34;PILImage | bytes | BinaryIO | Path | None&#34;
     raster_name: str
     if isinstance(name, str):
         raster_name, img = name, None
     elif _is_pil_image(name):
+        _reject_eps_image(name)
         bytes_ = name.tobytes()
         img_hash = hashlib.new(&#34;md5&#34;, usedforsecurity=False)  # nosec B324
         img_hash.update(bytes_)
@@ -696,7 +701,7 @@ and an instance of a subclass of <code>ImageInfo</code>.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L879-L929" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L925-L975" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">def transcode_monochrome(img: &#34;PILImage&#34;) -&gt; bytes:
     &#34;&#34;&#34;
@@ -765,7 +770,7 @@ and an instance of a subclass of <code>ImageInfo</code>.</p></div>
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L74-L79" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L84-L89" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">@dataclass
 class ImageSettings:
@@ -795,7 +800,7 @@ class ImageSettings:
 <details class="source">
 <summary>
 <span>Expand source code</span>
-<a href="https://github.com/py-pdf/fpdf2/blob/4287c9243f9ec709a308926d076b028e7ff5aa81/fpdf/image_parsing.py#L824-L846" class="git-link" target="_blank">Browse git</a>
+<a href="https://github.com/py-pdf/fpdf2/blob/952433effb66cb1ceae493d1c10008e5eb42aad6/fpdf/image_parsing.py#L870-L892" class="git-link" target="_blank">Browse git</a>
 </summary>
 <pre><code class="python">class temp_attr:
     &#34;&#34;&#34;
